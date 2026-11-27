@@ -177,6 +177,25 @@ tailwind.config = {
   .form-status { display:none; }
   .form-status.show { display:block; }
   @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } .reveal { opacity:1; transform:none; } .core-lam { stroke-dashoffset:0; } .range-fill { transform:none; } }
+
+  /* House glass layer (BUILD_RULES s10, Emil apple-design s12/14): floating chrome only */
+  #main-nav.scrolled { background:rgba(255,255,255,.68) !important; -webkit-backdrop-filter:blur(20px) saturate(180%); backdrop-filter:blur(20px) saturate(180%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 10px 30px -12px rgba(10,22,40,.22); }
+  #main-nav.scrolled::after { content:''; position:absolute; left:0; right:0; top:100%; height:14px; pointer-events:none;
+    background:linear-gradient(to bottom, rgba(255,255,255,.35), rgba(255,255,255,0)); }
+  #main-nav.scrolled .nav-link { font-weight:600; }
+  #mobile-menu { background:rgba(255,255,255,.80); -webkit-backdrop-filter:blur(22px) saturate(180%); backdrop-filter:blur(22px) saturate(180%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.6); }
+  #mobile-menu > * { opacity:0; transform:scale(.97) translateY(-4px); transition:opacity .24s cubic-bezier(.23,1,.32,1), transform .24s cubic-bezier(.23,1,.32,1); }
+  #mobile-menu.open > * { opacity:1; transform:none; }
+  @media (prefers-reduced-transparency: reduce) {
+    #main-nav.scrolled, #mobile-menu { background:#fff !important; -webkit-backdrop-filter:none; backdrop-filter:none; }
+    .glass, .btn-outline { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  }
+  @media (prefers-contrast: more) {
+    #main-nav.scrolled, #mobile-menu { background:#fff !important; -webkit-backdrop-filter:none; backdrop-filter:none; border-bottom:1px solid #11233d; }
+  }
+  @media (prefers-reduced-motion: reduce) { #mobile-menu > * { transition:opacity .15s linear; transform:none; } }
 </style>
   <link rel="icon" href="./assets/favicon.png">
   <link rel="shortcut icon" href="./assets/favicon.png">
@@ -207,7 +226,7 @@ tailwind.config = {
       </button>
     </div>
   </div>
-  <div id="mobile-menu" class="xl:hidden bg-white">
+  <div id="mobile-menu" class="xl:hidden">
     <div class="px-5 py-4 flex flex-col gap-1 text-ink-700 font-semibold border-t border-mist-dark">
       <a href="index.html#process" class="mobile-link py-2.5">Coil to core</a>
       <a href="index.html#quality" class="mobile-link py-2.5">Quality checks</a>
@@ -301,7 +320,7 @@ tailwind.config = {
         <div><label class="label" for="c-phone">Phone</label><input id="c-phone" name="Phone" type="tel" class="field" autocomplete="tel"></div>
       </div>
       <div><label class="label" for="c-msg">Message *</label><textarea id="c-msg" name="Message" rows="4" class="field" required placeholder="Rating, core type, grade, dimensions or quantity."></textarea></div>
-      <div class="vpc-spam-check" style="margin-top:12px;margin-bottom:8px;"><label for="vpc-spam" class="label">Spam check: what is 2 + 2? *</label><input id="vpc-spam" type="text" inputmode="numeric" name="antispam_answer" required autocomplete="off" placeholder="Your answer" class="field"></div><button type="submit" class="btn-primary rounded-md px-8 py-4 font-semibold inline-flex items-center gap-2"><i class="fas fa-paper-plane"></i> Send message</button>
+      <div class="vpc-spam-check" style="margin-top:12px;margin-bottom:8px;"><label for="vpc-spam" class="label">Spam check: what is 7 + 4? *</label><input id="vpc-spam" type="text" inputmode="numeric" name="antispam_answer" required autocomplete="off" placeholder="Your answer" class="field"></div><button type="submit" class="btn-primary rounded-md px-8 py-4 font-semibold inline-flex items-center gap-2"><i class="fas fa-paper-plane"></i> Send message</button>
       <p class="form-status rounded-lg bg-primary-50 text-primary-800 px-4 py-3 text-sm" role="status"></p>
     </form>
   </div>
@@ -431,7 +450,7 @@ tailwind.config = {
 <script>
 (function(){
   var _lt=Date.now();
-  var _ans=4;
+  var _ans=11;
   document.querySelectorAll('form').forEach(function(f){
     f.addEventListener('submit',function(e){
       var hp=f.querySelector('[name="website_url_hp"]');
