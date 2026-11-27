@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e1814">
+<title>Quality, Vision &amp; Mission | STI Electrical</title>
+<meta name="description" content="How STI Electrical checks every transformer core: incoming CRGO tests, supervised cutting, precision stacking and whole-core iron-loss certification. Plus our vision and mission.">
+<meta name="author" content="STI Electrical (Pty) Ltd">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quality, Vision &amp; Mission | STI Electrical">
+<meta property="og:description" content="How STI Electrical checks every transformer core: incoming CRGO tests, supervised cutting, precision stacking and whole-core iron-loss certification. Plus our vision and mission.">
+<meta property="og:image" content="./assets/logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: {DEFAULT:'#39b54a', 50:'#eefaef', 100:'#d6f2d9', 200:'#ade5b4', 300:'#7fd48a', 400:'#55c264', 500:'#39b54a', 600:'#2a943a', 700:'#06752e', 800:'#0b5a27', 900:'#0a4220'},
+        steel:   {DEFAULT:'#9a9a9a', 100:'#eef0ef', 200:'#d9dcdb', 300:'#b9bdbb', 400:'#9a9a9a', 500:'#727775', 600:'#4e5652'},
+        ink:     {DEFAULT:'#0e1814', 900:'#08100c', 800:'#0e1814', 700:'#14261c', 600:'#1d3328', 500:'#2b4537'},
+        mist:    {DEFAULT:'#f4f6f4', dark:'#e3e8e5'}
+      },
+      fontFamily: {
+        display: ['Oswald', 'system-ui', 'sans-serif'],
+        sans:    ['Barlow', 'system-ui', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+<style>
+  body { font-family:Barlow, system-ui, sans-serif; color:#1d3328; background:#fff; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3,h4,.font-display { font-family:Oswald, system-ui, sans-serif; letter-spacing:.005em; }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(36px) } to { opacity:1; transform:none } }
+  @keyframes draw { to { stroke-dashoffset:0 } }
+  @keyframes flux { to { stroke-dashoffset:-240 } }
+  @keyframes wave { to { transform:translateX(-120px) } }
+  @keyframes spin { to { transform:rotate(360deg) } }
+  @keyframes shimmer { from { background-position:0 0 } to { background-position:48px 0 } }
+  @keyframes pulse { 0% { box-shadow:0 0 0 0 rgba(57,181,74,.55) } 70% { box-shadow:0 0 0 16px rgba(57,181,74,0) } 100% { box-shadow:0 0 0 0 rgba(57,181,74,0) } }
+  @keyframes scan { 0% { transform:translateX(-10%) } 100% { transform:translateX(110%) } }
+  @keyframes blink { 0%,100% { opacity:1 } 50% { opacity:.3 } }
+  .fade-up { animation:fadeUp .9s cubic-bezier(.22,1,.36,1) both; }
+  .d1 { animation-delay:.1s } .d2 { animation-delay:.25s } .d3 { animation-delay:.4s } .d4 { animation-delay:.55s }
+
+  .reveal { opacity:0; transform:translateY(32px); transition:opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }
+  .reveal.in { opacity:1; transform:none; }
+  .reveal.r2 { transition-delay:.1s } .reveal.r3 { transition-delay:.2s } .reveal.r4 { transition-delay:.3s }
+
+  .grad-text { background:linear-gradient(90deg,#55c264,#39b54a 45%,#1bae70); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .grad-bg { background:linear-gradient(135deg,#39b54a 0%,#2a943a 55%,#06752e 100%); }
+  .steel-bg { background:linear-gradient(135deg,#eef0ef 0%,#d9dcdb 100%); }
+
+  /* Lamination texture: the stacked-steel motif, used on dark bands */
+  .lam-tex { background-image:repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 2px, transparent 2px 14px); }
+  .lam-tex-light { background-image:repeating-linear-gradient(135deg, rgba(14,24,20,.035) 0 2px, transparent 2px 14px); }
+
+  .section-badge { display:inline-flex; align-items:center; gap:.5rem; padding:.42rem .95rem; border-radius:4px; font-family:Oswald,sans-serif; font-size:.78rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:#06752e; background:#eefaef; border-left:3px solid #39b54a; }
+  .section-badge.dark { color:#ade5b4; background:rgba(57,181,74,.12); }
+  .accent-divider { width:84px; height:4px; background:repeating-linear-gradient(90deg,#39b54a 0 18px,transparent 18px 24px); }
+
+  .btn-primary { background:#39b54a; color:#fff; transition:transform .25s ease, box-shadow .25s ease, background .25s ease; box-shadow:0 10px 26px -10px rgba(57,181,74,.7); }
+  .btn-primary:hover { background:#2a943a; transform:translateY(-2px); box-shadow:0 16px 32px -12px rgba(57,181,74,.8); }
+  .btn-outline { border:1.5px solid rgba(255,255,255,.45); color:#fff; transition:all .25s ease; }
+  .btn-outline:hover { background:#fff; color:#0e1814; border-color:#fff; }
+  .btn-dark { border:1.5px solid #0e1814; color:#0e1814; transition:all .25s ease; }
+  .btn-dark:hover { background:#0e1814; color:#fff; }
+
+  /* Nav */
+  #main-nav { transition:background .35s ease, box-shadow .35s ease, padding .35s ease; }
+  #main-nav .nav-link { color:rgba(255,255,255,.82); position:relative; }
+  #main-nav .nav-link::after { content:''; position:absolute; left:0; right:100%; bottom:-6px; height:2px; background:#39b54a; transition:right .3s ease; }
+  #main-nav .nav-link:hover::after { right:0; }
+  #main-nav .nav-link:hover { color:#fff; }
+  #main-nav.scrolled { background:rgba(255,255,255,.97); box-shadow:0 8px 30px -12px rgba(14,24,20,.2); padding-top:.6rem; padding-bottom:.6rem; }
+  #main-nav.scrolled .nav-link { color:#1d3328; }
+  #main-nav.scrolled .nav-link:hover { color:#06752e; }
+  #main-nav .logo-dark { display:none; } #main-nav.scrolled .logo-dark { display:block; } #main-nav.scrolled .logo-light { display:none; }
+  .burger-line { display:block; width:24px; height:2px; background:#fff; border-radius:2px; transition:all .3s ease; }
+  #main-nav.scrolled .burger-line { background:#0e1814; }
+  #burger.open .l1 { transform:translateY(6px) rotate(45deg); } #burger.open .l2 { opacity:0; } #burger.open .l3 { transform:translateY(-6px) rotate(-45deg); }
+  #mobile-menu { max-height:0; overflow:hidden; transition:max-height .4s ease; }
+  #mobile-menu.open { max-height:640px; }
+
+  /* Hero core diagram */
+  .core-lam { fill:none; stroke-linecap:square; stroke-dasharray:1400; stroke-dashoffset:1400; animation:draw 2.4s cubic-bezier(.65,0,.35,1) forwards; }
+  .core-flux { fill:none; stroke:#7fd48a; stroke-width:2.2; stroke-dasharray:10 14; animation:flux 3.2s linear infinite; opacity:.9; }
+  .phase-wave { animation:wave 2.4s linear infinite; }
+  .coil { fill:url(#coilgrad); stroke:#b87333; stroke-width:1; }
+  .coil-turn { stroke:rgba(255,255,255,.28); stroke-width:1.2; }
+
+  /* Stats ring */
+  .stat-card { transition:transform .3s ease, border-color .3s ease; }
+  .stat-card:hover { transform:translateY(-4px); border-color:rgba(57,181,74,.55); }
+
+  /* Coil-to-core line */
+  .line-track { position:absolute; left:6%; right:6%; top:62px; height:6px; border-radius:3px; background:repeating-linear-gradient(90deg,#39b54a 0 24px,#ade5b4 24px 48px); animation:shimmer 1.4s linear infinite; }
+  .station { position:relative; z-index:1; }
+  .station-disc { width:124px; height:124px; border-radius:50%; background:#fff; border:2px solid #d6f2d9; box-shadow:0 0 0 10px rgba(57,181,74,.06); display:flex; align-items:center; justify-content:center; transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease; }
+  .station:hover .station-disc { transform:translateY(-5px); box-shadow:0 0 0 10px rgba(57,181,74,.12), 0 20px 36px -14px rgba(6,117,46,.55); }
+  .station-num { position:absolute; top:-6px; left:50%; transform:translateX(-50%); width:34px; height:34px; border-radius:6px; background:#0e1814; color:#7fd48a; font-family:Oswald,sans-serif; font-weight:600; display:flex; align-items:center; justify-content:center; border:3px solid #fff; }
+
+  /* Quality gates */
+  .gate { transition:transform .3s ease, box-shadow .3s ease; }
+  .gate:hover { transform:translateY(-4px); box-shadow:0 24px 46px -20px rgba(6,117,46,.45); }
+  .check-row { display:flex; align-items:center; gap:.65rem; padding:.55rem 0; border-bottom:1px dashed rgba(255,255,255,.12); }
+  .check-row:last-child { border-bottom:none; }
+  .check-led { width:10px; height:10px; border-radius:50%; background:#39b54a; box-shadow:0 0 10px #39b54a; animation:blink 2.4s ease-in-out infinite; flex-shrink:0; }
+  .gate-arrow { color:#39b54a; font-size:1.6rem; }
+
+  /* Product cards */
+  .prod { transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease; }
+  .prod:hover { transform:translateY(-5px); border-color:#ade5b4; box-shadow:0 26px 50px -22px rgba(14,24,20,.35); }
+  .prod svg .lam { stroke:#4e5652; }
+  .prod:hover svg .lam { stroke:#06752e; }
+  .prod svg * { transition:stroke .3s ease, fill .3s ease; }
+
+  /* Range bars */
+  .range-track { position:relative; height:14px; border-radius:7px; background:#e3e8e5; overflow:hidden; }
+  .range-fill { position:absolute; top:0; bottom:0; border-radius:7px; background:linear-gradient(90deg,#55c264,#06752e); transform-origin:left; transform:scaleX(0); transition:transform 1.6s cubic-bezier(.22,1,.36,1); }
+  .in .range-fill, .range-fill.in { transform:scaleX(1); }
+  .ruler { position:relative; height:46px; background-image:repeating-linear-gradient(90deg,#9a9a9a 0 1px,transparent 1px 100%); background-size:calc(100%/116) 12px; background-repeat:repeat-x; background-position:0 0; border-top:2px solid #4e5652; }
+  .ruler::after { content:''; position:absolute; left:0; right:0; top:0; height:22px; background-image:repeating-linear-gradient(90deg,#4e5652 0 2px,transparent 2px 100%); background-size:calc(100%/11.6) 22px; background-repeat:repeat-x; }
+  .ruler .slit { position:absolute; top:-2px; height:46px; width:3px; background:#39b54a; box-shadow:0 0 12px #39b54a; animation:scan 5s ease-in-out infinite alternate; }
+  .hole { display:inline-flex; align-items:center; justify-content:center; border-radius:50%; border:2px solid #39b54a; background:#fff; color:#06752e; font-family:Oswald,sans-serif; font-weight:500; transition:transform .25s ease, background .25s ease, color .25s ease; }
+  .hole:hover { transform:scale(1.12); background:#39b54a; color:#fff; }
+
+  /* Grade chips */
+  .grade { font-family:Oswald,sans-serif; letter-spacing:.06em; border:1.5px solid rgba(255,255,255,.18); background:rgba(255,255,255,.04); transition:all .25s ease; }
+  .grade:hover { border-color:#39b54a; background:rgba(57,181,74,.16); transform:translateY(-3px); }
+
+  /* Reach hub */
+  .orbit { position:absolute; inset:0; border-radius:50%; border:1.5px dashed rgba(57,181,74,.35); }
+  .orbit.spin { animation:spin 60s linear infinite; }
+  .orbit .dot { position:absolute; width:9px; height:9px; margin:-4.5px; border-radius:50%; background:#39b54a; box-shadow:0 0 8px rgba(57,181,74,.8); }
+
+  /* Loss chain */
+  .chain-node { width:86px; height:86px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.6rem; color:#06752e; background:#fff; border:2px solid #ade5b4; box-shadow:0 14px 30px -16px rgba(6,117,46,.5); transition:transform .3s ease; }
+  .chain-step:hover .chain-node { transform:scale(1.08); }
+
+  .gal img { transition:transform 1s cubic-bezier(.22,1,.36,1); }
+  .gal:hover img { transform:scale(1.07); }
+
+  .faq-item .faq-answer { max-height:0; overflow:hidden; transition:max-height .45s cubic-bezier(.22,1,.36,1); }
+  .faq-item.open .faq-answer { max-height:380px; }
+  .faq-item .chev { transition:transform .35s ease; }
+  .faq-item.open .chev { transform:rotate(180deg); }
+  .faq-item.open { border-color:#ade5b4; box-shadow:0 12px 32px -14px rgba(6,117,46,.35); }
+
+  .field { width:100%; border:1.5px solid #d9dcdb; border-radius:8px; padding:.8rem 1rem; font:inherit; font-size:.95rem; background:#fff; color:#1d3328; transition:border-color .2s ease, box-shadow .2s ease; }
+  .field:focus { outline:none; border-color:#39b54a; box-shadow:0 0 0 4px rgba(57,181,74,.15); }
+  .label { display:block; font-size:.82rem; font-weight:600; color:#1d3328; margin-bottom:.4rem; }
+
+  .parallax-band { background-size:cover; background-position:center; background-attachment:fixed; }
+  @media (max-width:1024px) { .parallax-band { background-attachment:scroll; } }
+
+  #to-top { opacity:0; pointer-events:none; transform:translateY(12px); transition:all .35s ease; }
+  #to-top.show { opacity:1; pointer-events:auto; transform:none; }
+  #call-float { position:fixed; left:22px; bottom:22px; width:56px; height:56px; border-radius:50%; background:#39b54a; color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; z-index:9998; animation:pulse 2.6s infinite; transition:transform .25s ease; }
+  #call-float:hover { transform:translateY(-3px) scale(1.05); }
+  #call-float .call-tip { position:absolute; left:66px; white-space:nowrap; background:#0e1814; color:#fff; font-size:.78rem; font-weight:600; padding:.4rem .7rem; border-radius:6px; opacity:0; transform:translateX(-6px); transition:all .25s ease; pointer-events:none; }
+  #call-float:hover .call-tip { opacity:1; transform:none; }
+
+  section[id] { scroll-margin-top:80px; }
+  .form-status { display:none; }
+  .form-status.show { display:block; }
+  @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } .reveal { opacity:1; transform:none; } .core-lam { stroke-dashoffset:0; } .range-fill { transform:none; } }
+</style>
+  <link rel="icon" href="./assets/favicon.png">
+  <link rel="shortcut icon" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/mark-256.png">
+  </head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav id="main-nav" class="fixed top-0 inset-x-0 z-50 py-4">
+  <div class="max-w-7xl mx-auto px-4 sm:px-5 lg:px-8 flex items-center justify-between gap-4">
+    <a href="index.html" class="flex items-center shrink-0" aria-label="STI Electrical home">
+      <img src="./assets/logo-light.png" alt="STI Electrical" class="logo-light h-12 sm:h-14 w-auto">
+      <img src="./assets/logo.png" alt="STI Electrical" class="logo-dark h-11 sm:h-12 w-auto">
+    </a>
+    <div class="hidden xl:flex items-center gap-7 text-[.95rem] font-semibold whitespace-nowrap">
+      <a href="index.html#process" class="nav-link transition-colors">Coil to core</a>
+      <a href="index.html#quality" class="nav-link transition-colors">Quality</a>
+      <a href="index.html#products" class="nav-link transition-colors">Products</a>
+      <a href="index.html#stock" class="nav-link transition-colors">CRGO stock</a>
+      <a href="index.html#about" class="nav-link transition-colors">About</a>
+      <a href="index.html#faq" class="nav-link transition-colors">FAQ</a>
+      <a href="index.html#contact" class="nav-link transition-colors">Contact</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="#contact" class="hidden sm:inline-flex btn-primary rounded-md px-5 py-2.5 text-sm font-semibold items-center gap-2 whitespace-nowrap"><i class="fas fa-file-signature text-xs"></i> Request a quote</a>
+      <button id="burger" class="xl:hidden shrink-0 w-11 h-11 flex flex-col items-center justify-center gap-[4px]" aria-label="Open menu" aria-expanded="false">
+        <span class="burger-line l1"></span><span class="burger-line l2"></span><span class="burger-line l3"></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="xl:hidden bg-white">
+    <div class="px-5 py-4 flex flex-col gap-1 text-ink-700 font-semibold border-t border-mist-dark">
+      <a href="index.html#process" class="mobile-link py-2.5">Coil to core</a>
+      <a href="index.html#quality" class="mobile-link py-2.5">Quality checks</a>
+      <a href="index.html#products" class="mobile-link py-2.5">Products &amp; services</a>
+      <a href="products.html" class="mobile-link py-2.5">Full product range</a>
+      <a href="index.html#stock" class="mobile-link py-2.5">CRGO stock</a>
+      <a href="index.html#about" class="mobile-link py-2.5">About us</a>
+      <a href="index.html#faq" class="mobile-link py-2.5">FAQ</a>
+      <a href="index.html#contact" class="mobile-link py-2.5">Contact</a>
+      <a href="#contact" class="mobile-link btn-primary rounded-md px-5 py-3 mt-2 text-center">Request a quote</a>
+    </div>
+  </div>
+</nav>
+
+
+<section id="hero" class="relative pt-40 pb-24 bg-ink text-white overflow-hidden">
+  <div class="absolute inset-0 bg-cover bg-center opacity-30" style="background-image:url('./assets/plant-b.jpg')"></div>
+  <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(100deg,#08100c 0%,rgba(8,16,12,.9) 50%,rgba(14,24,20,.6) 100%)"></div>
+  <div class="lam-tex absolute inset-0 pointer-events-none"></div>
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
+    <a href="index.html" class="flex w-fit items-center gap-2 text-sm text-white/60 hover:text-primary-300 transition"><i class="fas fa-arrow-left text-xs"></i> Back to home</a>
+    <div class="mt-6 section-badge dark fade-up"><i class="fas fa-shield-halved text-xs"></i> Standards &amp; quality</div>
+    <h1 class="mt-5 font-display font-semibold uppercase text-4xl sm:text-6xl leading-[1.04] max-w-4xl fade-up d1">Quality checked <span class="grad-text">at every step</span></h1>
+    <p class="mt-6 text-lg text-white/75 max-w-2xl fade-up d2">The quality of a transformer core affects the transformer in many ways. A good core reduces load losses and gives a longer lifespan and lower running cost, so professionals check quality throughout manufacturing.</p>
+  </div>
+</section>
+
+<section class="relative py-24 bg-white">
+  <div class="max-w-6xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-14 items-center">
+    <div class="reveal">
+      <div class="section-badge"><i class="fas fa-microscope text-xs"></i> Prime material</div>
+      <h2 class="mt-5 font-display font-semibold uppercase text-4xl leading-[1.05] text-ink">Checked by our engineers <span class="grad-text">before it's cut</span></h2>
+      <p class="mt-5 text-steel-600">All prime material is checked for defects and tested on:</p>
+      <div class="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-3">
+        <div class="rounded-xl border border-mist-dark p-4 text-center"><i class="fas fa-arrows-up-down text-primary text-xl"></i><div class="mt-2 font-display uppercase text-ink">Thickness</div></div>
+        <div class="rounded-xl border border-mist-dark p-4 text-center"><i class="fas fa-arrows-left-right text-primary text-xl"></i><div class="mt-2 font-display uppercase text-ink">Width</div></div>
+        <div class="rounded-xl border border-mist-dark p-4 text-center"><i class="fas fa-weight-hanging text-primary text-xl"></i><div class="mt-2 font-display uppercase text-ink">Weight</div></div>
+        <div class="rounded-xl border border-mist-dark p-4 text-center"><i class="fas fa-layer-group text-primary text-xl"></i><div class="mt-2 font-display uppercase text-ink">Surface insulation</div></div>
+        <div class="rounded-xl border border-mist-dark p-4 text-center col-span-2"><i class="fas fa-bolt text-primary text-xl"></i><div class="mt-2 font-display uppercase text-ink">No-load iron losses</div></div>
+      </div>
+    </div>
+    <div class="reveal r2"><img src="./assets/coils-warehouse.jpg" alt="CRGO coils in storage" class="rounded-2xl w-full h-[420px] object-cover" loading="lazy"></div>
+  </div>
+  <div class="max-w-6xl mx-auto px-5 lg:px-8 mt-24 grid lg:grid-cols-2 gap-14 items-center">
+    <div class="reveal order-2 lg:order-1"><img src="./assets/plant-c.jpg" alt="Cutting line in the STI Electrical plant" class="rounded-2xl w-full h-[420px] object-cover" loading="lazy"></div>
+    <div class="reveal r2 order-1 lg:order-2">
+      <div class="section-badge"><i class="fas fa-scissors text-xs"></i> Cutting</div>
+      <h2 class="mt-5 font-display font-semibold uppercase text-4xl leading-[1.05] text-ink">Supervised by <span class="grad-text">experienced hands</span></h2>
+      <p class="mt-5 text-steel-600">Material is cut under the supervision of highly experienced personnel who monitor quality and check:</p>
+      <ul class="mt-6 space-y-3 text-ink">
+        <li class="flex gap-3"><i class="fas fa-circle-check text-primary mt-1"></i>Burr level</li>
+        <li class="flex gap-3"><i class="fas fa-circle-check text-primary mt-1"></i>Damage that may occur while processing</li>
+        <li class="flex gap-3"><i class="fas fa-circle-check text-primary mt-1"></i>Settings on the relevant machines</li>
+        <li class="flex gap-3"><i class="fas fa-circle-check text-primary mt-1"></i>Material sizes, according to customer specification</li>
+      </ul>
+      <p class="mt-6 text-steel-600">Cores are then stacked by hand, every layer added to the next with precision, measured against the client's specification, and finally tested as a whole for iron losses and certified with the losses attached.</p>
+    </div>
+  </div>
+</section>
+
+<section id="vision" class="relative py-24 bg-ink text-white overflow-hidden">
+  <div class="lam-tex absolute inset-0 pointer-events-none"></div>
+  <div class="relative max-w-4xl mx-auto px-5 lg:px-8 text-center reveal">
+    <div class="section-badge dark"><i class="fas fa-leaf text-xs"></i> Our vision</div>
+    <h2 class="mt-5 font-display font-semibold uppercase text-4xl sm:text-5xl leading-[1.05]">See South Africa prosper, <span class="grad-text">with fewer losses</span></h2>
+    <p class="mt-6 text-lg text-white/75 leading-relaxed">Our vision is to see South Africa prosper and use its resources at an optimum level by producing high-quality products that reduce electrical losses. By using the latest technology, our products perform more efficiently. Lower electrical losses mean less fossil fuel burned and less carbon dioxide released into our atmosphere. We strive to build the economy while preserving our planet.</p>
+  </div>
+</section>
+
+<section id="mission" class="relative py-24 bg-mist">
+  <div class="max-w-4xl mx-auto px-5 lg:px-8">
+    <div class="text-center reveal">
+      <div class="section-badge"><i class="fas fa-bullseye text-xs"></i> Our mission</div>
+      <h2 class="mt-5 font-display font-semibold uppercase text-4xl leading-[1.05] text-ink">Five commitments</h2>
+    </div>
+    <ol class="mt-12 space-y-4"><li class="reveal flex gap-4 items-start rounded-xl bg-white border border-mist-dark p-5"><span class="shrink-0 w-10 h-10 rounded-md grad-bg text-white font-display flex items-center justify-center">1</span><p class="text-ink pt-1.5">Incorporate state-of-the-art technology that results in only the best products.</p></li><li class="reveal flex gap-4 items-start rounded-xl bg-white border border-mist-dark p-5"><span class="shrink-0 w-10 h-10 rounded-md grad-bg text-white font-display flex items-center justify-center">2</span><p class="text-ink pt-1.5">Provide these products to our clients at competitive prices.</p></li><li class="reveal flex gap-4 items-start rounded-xl bg-white border border-mist-dark p-5"><span class="shrink-0 w-10 h-10 rounded-md grad-bg text-white font-display flex items-center justify-center">3</span><p class="text-ink pt-1.5">Deliver services and products on time.</p></li><li class="reveal flex gap-4 items-start rounded-xl bg-white border border-mist-dark p-5"><span class="shrink-0 w-10 h-10 rounded-md grad-bg text-white font-display flex items-center justify-center">4</span><p class="text-ink pt-1.5">Increase the efficiency of our products.</p></li><li class="reveal flex gap-4 items-start rounded-xl bg-white border border-mist-dark p-5"><span class="shrink-0 w-10 h-10 rounded-md grad-bg text-white font-display flex items-center justify-center">5</span><p class="text-ink pt-1.5">Build a strong, satisfying and professional relationship with our clients.</p></li></ol>
+  </div>
+</section>
+
+<section id="contact" class="relative py-24 bg-white">
+  <div class="max-w-6xl mx-auto px-5 lg:px-8 grid lg:grid-cols-5 gap-8">
+    <div class="reveal lg:col-span-2">
+      <div class="section-badge"><i class="fas fa-paper-plane text-xs"></i> Enquiries</div>
+      <h2 class="mt-5 font-display font-semibold uppercase text-4xl leading-[1.05] text-ink">Let&#x27;s begin a fruitful business relationship</h2>
+      <p class="mt-5 text-steel-600">From big power transformers to smaller distribution transformers, we can produce a core suitable for your needs. The STI Electrical team is ready to serve you.</p>
+      <ul class="mt-8 space-y-4 text-ink">
+        <li class="flex gap-3"><i class="fas fa-phone text-primary mt-1"></i><a href="tel:+27118227037" class="font-semibold hover:text-primary-700">(+27) 11 822 7037</a></li>
+        <li class="flex gap-3"><i class="fas fa-envelope text-primary mt-1"></i><a href="mailto:info@stielectrical.co.za" class="font-semibold hover:text-primary-700 break-all">info@stielectrical.co.za</a></li>
+        <li class="flex gap-3"><i class="fas fa-location-dot text-primary mt-1"></i><span>5455 Proton Industrial Park, Proton Street, Chloorkop, Johannesburg 1619</span></li>
+      </ul>
+    </div>
+    <form id="contact-form" class="reveal r2 lg:col-span-3 rounded-2xl border border-mist-dark p-8 space-y-5 bg-white shadow-xl shadow-ink/5" data-subject="Quality enquiry" action="javascript:void(0)"><div style="position:absolute;left:-9999px;top:-9999px;height:0;width:0;overflow:hidden;"><input type="text" name="website_url_hp" tabindex="-1" autocomplete="off"></div>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div><label class="label" for="c-name">Full name *</label><input id="c-name" name="Full name" class="field" required autocomplete="name"></div>
+        <div><label class="label" for="c-email">Email *</label><input id="c-email" name="Email" type="email" class="field" required autocomplete="email"></div>
+        <div><label class="label" for="c-company">Company</label><input id="c-company" name="Company" class="field" autocomplete="organization"></div>
+        <div><label class="label" for="c-phone">Phone</label><input id="c-phone" name="Phone" type="tel" class="field" autocomplete="tel"></div>
+      </div>
+      <div><label class="label" for="c-msg">Message *</label><textarea id="c-msg" name="Message" rows="4" class="field" required placeholder="Rating, core type, grade, dimensions or quantity."></textarea></div>
+      <div class="vpc-spam-check" style="margin-top:12px;margin-bottom:8px;"><label for="vpc-spam" class="label">Spam check: what is 7 + 1? *</label><input id="vpc-spam" type="text" inputmode="numeric" name="antispam_answer" required autocomplete="off" placeholder="Your answer" class="field"></div><button type="submit" class="btn-primary rounded-md px-8 py-4 font-semibold inline-flex items-center gap-2"><i class="fas fa-paper-plane"></i> Send message</button>
+      <p class="form-status rounded-lg bg-primary-50 text-primary-800 px-4 py-3 text-sm" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="relative bg-ink-900 text-white/65 pt-20 pb-28 overflow-hidden">
+  <div class="lam-tex absolute inset-0 pointer-events-none opacity-70"></div>
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 grid md:grid-cols-12 gap-10">
+    <div class="md:col-span-4">
+      <a href="index.html" class="inline-block"><img src="./assets/logo-light.png" alt="STI Electrical" class="h-16 w-auto"></a>
+      <p class="mt-6 text-sm leading-relaxed max-w-md">We supply Cold Rolled Grain Oriented steel (CRGO steel), also known as electrical steel or silicon steel, and manufacture transformer cores, laminations and clamps.</p>
+    </div>
+    <div class="md:col-span-3">
+      <h4 class="font-display uppercase tracking-wide text-white">Our expertise</h4>
+      <ul class="mt-5 space-y-2.5 text-sm">
+        <li><a href="products.html#material" class="hover:text-primary-300 transition">Material supplies</a></li>
+        <li><a href="products.html#slit-coils" class="hover:text-primary-300 transition">Slitting of coils</a></li>
+        <li><a href="products.html#fully-mitred" class="hover:text-primary-300 transition">Core assembly</a></li>
+        <li><a href="products.html#clamps" class="hover:text-primary-300 transition">Clamp manufacture</a></li>
+      </ul>
+    </div>
+    <div class="md:col-span-2">
+      <h4 class="font-display uppercase tracking-wide text-white">Explore</h4>
+      <ul class="mt-5 space-y-2.5 text-sm">
+        <li><a href="index.html#process" class="hover:text-primary-300 transition">Coil to core</a></li>
+        <li><a href="quality.html" class="hover:text-primary-300 transition">Quality</a></li>
+        <li><a href="products.html" class="hover:text-primary-300 transition">Products</a></li>
+        <li><a href="index.html#about" class="hover:text-primary-300 transition">About</a></li>
+        <li><a href="index.html#faq" class="hover:text-primary-300 transition">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="md:col-span-3">
+      <h4 class="font-display uppercase tracking-wide text-white">Contact info</h4>
+      <ul class="mt-5 space-y-3 text-sm">
+        <li class="flex gap-3"><i class="fas fa-location-dot text-primary-400 mt-1"></i><span>5455 Proton Industrial Park, Proton Street, Chloorkop, JHB 1619</span></li>
+        <li class="flex gap-3"><i class="fas fa-phone text-primary-400 mt-1"></i><a href="tel:+27118227037" class="hover:text-primary-300 transition">(+27) 11 822 7037</a></li>
+        <li class="flex gap-3"><i class="fas fa-envelope text-primary-400 mt-1"></i><a href="mailto:info@stielectrical.co.za" class="hover:text-primary-300 transition break-all">info@stielectrical.co.za</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-3 text-xs text-white/45">
+    <p>&copy; 2026 STI Electrical (Pty) Ltd. All rights reserved.</p>
+    <p>Website by <a href="https://vantagepc.co.za" target="_blank" rel="noopener" class="text-white/70 hover:text-primary-300 transition">Vantage Point Consulting</a></p>
+  </div>
+</footer>
+
+<a id="call-float" href="tel:+27118227037" aria-label="Call STI Electrical"><i class="fas fa-phone"></i><span class="call-tip">Call (+27) 11 822 7037</span></a>
+<button id="to-top" class="fixed left-[28px] bottom-[92px] z-40 w-11 h-11 rounded-full bg-ink text-white shadow-lg shadow-ink/30 hover:bg-primary" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+(function(){
+  var nav=document.getElementById('main-nav');
+  var toTop=document.getElementById('to-top');
+  function onScroll(){
+    var y=window.scrollY;
+    nav.classList.toggle('scrolled', y>80);
+    toTop.classList.toggle('show', y>600);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id=a.getAttribute('href'); if(id.length<2) return;
+      var el=document.querySelector(id); if(!el) return;
+      e.preventDefault();
+      window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 70, behavior:'smooth'});
+    });
+  });
+
+  var burger=document.getElementById('burger'), menu=document.getElementById('mobile-menu');
+  function setMenu(open){ menu.classList.toggle('open', open); burger.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); if(open) nav.classList.add('scrolled'); else onScroll(); }
+  burger.addEventListener('click', function(){ setMenu(!menu.classList.contains('open')); });
+  menu.querySelectorAll('.mobile-link').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+
+  var io=new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // Count-up. Figures are the client's own counters on stielectrical.co.za: 1000+ projects, 5000+ quotations, 250+ clients, 4 awards.
+  var cio=new IntersectionObserver(function(entries){ entries.forEach(function(e){
+    if(!e.isIntersecting) return; cio.unobserve(e.target);
+    var el=e.target, end=+el.dataset.count, t0=null;
+    function step(t){ if(!t0) t0=t; var p=Math.min((t-t0)/1500,1); el.textContent=Math.round(end*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }); },{threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
+
+  // Reach hub: 40 dots on the outer orbit, one per SADC client company (source: "STI supplies 40 companies across the SADC Region").
+  var orbit=document.getElementById('orbit-outer');
+  if(orbit){ for(var i=0;i<40;i++){ var d=document.createElement('span'); d.className='dot'; var a=i/40*Math.PI*2; d.style.left=(50+50*Math.cos(a))+'%'; d.style.top=(50+50*Math.sin(a))+'%'; orbit.appendChild(d); } }
+
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item=q.parentElement, open=!item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(o){ o.classList.remove('open'); o.querySelector('.faq-q').setAttribute('aria-expanded','false'); });
+      item.classList.toggle('open', open); q.setAttribute('aria-expanded', open);
+    });
+  });
+
+  // The form opens the visitor's mail client addressed to info@stielectrical.co.za.
+  // The anti-spam listener (injected later) runs after this one and cancels the
+  // submit when it fails, so the hand-off waits a tick and checks defaultPrevented.
+  ['contact-form'].forEach(function(id){
+    var form=document.getElementById(id); if(!form) return;
+    var status=form.querySelector('.form-status');
+    form.addEventListener('submit', function(ev){
+      setTimeout(function(){
+        if(ev.defaultPrevented) return;
+        var lines=[];
+        Array.prototype.forEach.call(form.elements, function(el){
+          if(!el.name || el.name==='website_url_hp' || el.name==='antispam_answer' || el.type==='submit') return;
+          if(el.value.trim()) lines.push(el.name+': '+el.value.trim());
+        });
+        var who=(form.elements['Full name']||{}).value||'';
+        var subject=form.dataset.subject+(who?' from '+who:'');
+        window.location.href='mailto:info@stielectrical.co.za?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+        status.textContent='Thank you. Your email app has opened with your message addressed to info@stielectrical.co.za. Just press send.';
+        status.classList.add('show');
+      }, 0);
+    });
+  });
+})();
+</script>
+<style>#main-nav:not(.scrolled){background:rgba(14,24,20,0.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}</style>
+
+<script>
+(function(){
+  var _lt=Date.now();
+  var _ans=8;
+  document.querySelectorAll('form').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      var hp=f.querySelector('[name="website_url_hp"]');
+      if(hp&&hp.value){e.preventDefault();return false;}
+      if(Date.now()-_lt<3000){e.preventDefault();alert('Please wait a moment before submitting.');return false;}
+      var ma=f.querySelector('[name="antispam_answer"]');
+      if(ma&&parseInt(ma.value)!==_ans){e.preventDefault();alert('Incorrect answer. Please try again.');ma.focus();return false;}
+    });
+  });
+})();
+</script>
+
+<!-- Chatbot Widget -->
+<style>
+  #chatbot-btn { position:fixed; bottom:24px; right:24px; width:62px; height:62px; border-radius:50%; overflow:hidden; padding:0; display:flex; align-items:center; justify-content:center; background:#0e1814; color:#fff; border:2px solid #39b54a; cursor:pointer; box-shadow:0 4px 18px rgba(0,0,0,0.30); font-size:26px; z-index:1000; transition:all 0.3s; }
+  #chatbot-btn-logo { width:78%; height:78%; object-fit:contain; display:block; }
+  #chatbot-label { position:fixed; bottom:98px; right:24px; background:#39b54a; color:#ffffff; font-weight:700; font-size:13px; padding:8px 16px; border-radius:20px; cursor:pointer; z-index:1000; box-shadow:0 4px 14px rgba(0,0,0,0.28); white-space:nowrap; font-family:inherit; }
+  #chatbot-btn:hover { transform:scale(1.1); box-shadow:0 6px 25px rgba(0,0,0,0.3); }
+  #chatbot-window { position:fixed; bottom:100px; right:12px; width:min(360px,calc(100vw - 24px)); max-height:min(480px,calc(100vh - 140px)); background:#fff; border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,0.15); z-index:1000; display:none; flex-direction:column; overflow:hidden; border:1px solid #e2e8f0; }
+  #chatbot-window.open { display:flex; }
+  #chat-header { background:#39b54a; color:#fff; padding:16px 16px 12px; }
+  #chat-header h3 { margin:0; font-size:15px; font-weight:700; color:#fff; font-family:inherit; }
+  #chat-header p { margin:3px 0 0; font-size:11px; color:rgba(255,255,255,0.85); }
+  #chat-header .status { display:inline-block; width:8px; height:8px; background:#4ade80; border-radius:50%; margin-right:6px; }
+  #chat-messages { flex:1; overflow-y:auto; padding:14px; min-height:160px; max-height:260px; }
+  .chat-msg { max-width:82%; padding:10px 14px; border-radius:14px; margin-bottom:8px; font-size:13px; line-height:1.5; }
+  .chat-bot { background:#f1f5f9; color:#334155; border-bottom-left-radius:4px; }
+  .chat-user { background:#39b54a; color:#fff; margin-left:auto; border-bottom-right-radius:4px; }
+  .chat-typing { background:#f1f5f9; color:#94a3b8; border-bottom-left-radius:4px; font-style:italic; }
+  #chat-quick { border-top:1px solid #f1f5f9; padding:8px 14px; display:flex; flex-wrap:wrap; gap:4px; }
+  .chat-chip { padding:5px 10px; border:1px solid #e2e8f0; background:#fff; color:#475569; border-radius:20px; cursor:pointer; font-size:11px; transition:all 0.2s; white-space:nowrap; }
+  .chat-chip:hover { background:#39b54a; color:#fff; border-color:#39b54a; }
+  #chat-input-row { display:flex; border-top:1px solid #e2e8f0; }
+  #chat-input { flex:1; border:none; padding:12px 14px; font-size:13px; outline:none; color:#0f172a; background:#fff; caret-color:#0f172a; }
+  #chat-input::placeholder { color:#94a3b8; }
+  #chat-send { background:#39b54a; color:#fff; border:none; padding:12px 16px; cursor:pointer; font-size:14px; }
+  #chat-send:hover { opacity:0.9; }
+
+  /* --- floating widget stack (standard across all builds) --- */
+  #scrollTop, #scroll-top, .scroll-top, #backToTop, #back-to-top, .back-to-top { bottom:148px !important; right:24px !important; z-index:999 !important; }
+  @media (max-width:640px) {
+    #scrollTop, #scroll-top, .scroll-top, #backToTop, #back-to-top, .back-to-top { bottom:144px !important; right:18px !important; }
+  }
+  /* stand down while the chat panel or a full-screen drawer is open */
+  body.chat-open #scrollTop, body.chat-open #scroll-top, body.chat-open .scroll-top, body.chat-open #backToTop, body.chat-open #back-to-top, body.chat-open .back-to-top
+  { opacity:0 !important; visibility:hidden !important; pointer-events:none !important; }
+  body.overlay-open #scrollTop, body.overlay-open #scroll-top, body.overlay-open .scroll-top, body.overlay-open #backToTop, body.overlay-open #back-to-top, body.overlay-open .back-to-top,
+  body.overlay-open #chatbot-btn, body.overlay-open #chatbot-label, body.overlay-open #chatbot-window
+  { opacity:0 !important; visibility:hidden !important; pointer-events:none !important; }
+</style>
+
+<div id="chatbot-label" onclick="toggleChat()">Chat to us 👋</div><button id="chatbot-btn" onclick="toggleChat()" aria-label="Chat with STI Electrical (Pty) Ltd"><img id="chatbot-btn-logo" src="./assets/mark-256.png" alt="STI Electrical" style="width:100%;height:100%;object-fit:contain;border-radius:50%"><span id="chatbot-btn-close" style="display:none;font-size:24px;line-height:1;color:#39b54a;">✕</span></button>
+<div id="chatbot-window">
+  <div id="chat-header">
+    <h3><span class="status"></span>STI Electrical (Pty) Ltd</h3>
+    <p>Usually replies instantly</p>
+  </div>
+  <div id="chat-messages">
+    <div class="chat-msg chat-bot">Hi! 👋 Welcome to STI Electrical (Pty) Ltd — ask me about our transformer cores, CRGO steel, where we are based, or how to reach the team — or type your own question below.</div>
+  </div>
+  <div id="chat-quick">
+    <button class="chat-chip" onclick="askChip('What services do you offer?')">Products</button>
+    <button class="chat-chip" onclick="askChip('Who are you?')">About</button>
+    <button class="chat-chip" onclick="askChip('Where are you based?')">Location</button>
+    <button class="chat-chip" onclick="askChip('How do I contact you?')">Contact</button>
+  </div>
+  <div id="chat-input-row">
+    <input id="chat-input" type="text" placeholder="Type your question..." onkeydown="if(event.key==='Enter')sendMsg()">
+    <button id="chat-send" onclick="sendMsg()">➤</button>
+  </div>
+</div>
+
+<script>
+var chatKB = [{"keywords": ["who", "about", "company", "tell me about"], "answer": "We're STI Electrical (Pty) Ltd! STI Electrical (Pty) Ltd is a proudly South African company established in 2010. It imports Cold Rolled Grain Oriented (CRGO) electrical steel and manufactures slit coils, laminations and complete, loss-tested transformer cores from 5 kVA to 80 MVA, supplying 40 companies across the SADC region from its plant in Chloorkop, Johannesburg."}, {"keywords": ["hello", "hi", "hey", "good morning", "good afternoon"], "answer": "Hello! Welcome to STI Electrical (Pty) Ltd. How can I help you today?"}, {"keywords": ["thank", "thanks", "cheers", "appreciate"], "answer": "You're welcome! Is there anything else I can help you with?"}, {"keywords": ["bye", "goodbye", "later", "that's all"], "answer": "Thanks for chatting! Don't hesitate to reach out if you need anything. Have a great day!"}, {"keywords": ["service", "offer", "do you", "what do", "provide", "help with"], "answer": "We offer: Fully Mitred Cores, Step Lap Cores, Butt Join Cores, Reactor Cores, Shunts, Cut-to-Length Laminations, CRGO Slit Coils, Core Clamps. Would you like details on any specific service?"}, {"keywords": ["fully", "mitred", "cores"], "answer": "Fully Mitred Cores: Three-phase, single-phase, three-phase 5-limb, oval and square leg cores from 5 kVA to 80 MVA, with or without holes."}, {"keywords": ["step", "cores"], "answer": "Step Lap Cores: Overlap staggered over several layers, from 3 step lap to 7 step lap, with or without holes."}, {"keywords": ["butt", "join", "cores"], "answer": "Butt Join Cores: Mostly for smaller designs, from 2.5 kVA to 5000 kVA with various holes."}, {"keywords": ["reactor", "cores"], "answer": "Reactor Cores: Built per requirement with any number of gaps or biscuits, pre-assembled or palletised."}, {"keywords": ["shunts"], "answer": "Shunts: Commonly used in furnaces, with holes and shapes as required."}, {"keywords": ["cut-to-length", "laminations"], "answer": "Cut-to-Length Laminations: Any width, length and stack, with 90 degree or mitred cuts."}, {"keywords": ["contact", "phone", "call", "email", "reach", "number", "address", "location", "where"], "answer": "Here's how to reach us:<br>\ud83d\udcde <a href=\"tel:(+27)118227037\" style=\"color:#39b54a;text-decoration:underline\">(+27) 11 822 7037</a><br>\u2709\ufe0f <a href=\"mailto:info@stielectrical.co.za\" style=\"color:#39b54a;text-decoration:underline\">info@stielectrical.co.za</a><br>\ud83d\udccd 5455 Proton Industrial Park, Proton Street, Chloorkop, Johannesburg 1619, South Africa"}, {"keywords": ["price", "cost", "quote", "how much", "fee", "rate", "charge", "afford"], "answer": "We'd be happy to provide a free quote! Call us at <a href=\"tel:(+27)118227037\" style=\"color:#39b54a;text-decoration:underline\">(+27) 11 822 7037</a> or email <a href=\"mailto:info@stielectrical.co.za\" style=\"color:#39b54a;text-decoration:underline\">info@stielectrical.co.za</a>, or fill out the contact form on this page."}, {"keywords": ["emergency", "urgent", "asap", "now", "immediately", "today"], "answer": "For urgent matters, call us now at <a href=\"tel:(+27)118227037\" style=\"color:#39b54a;text-decoration:underline;font-weight:bold\">(+27) 11 822 7037</a>."}];
+
+function toggleChat(){
+  var w=document.getElementById('chatbot-window');
+  w.classList.toggle('open');
+  var _o=w.classList.contains('open');var _lg=document.getElementById('chatbot-btn-logo');if(_lg)_lg.style.display=_o?'none':'block';document.getElementById('chatbot-btn-close').style.display=_o?'block':'none';document.getElementById('chatbot-label').style.display=_o?'none':'block';document.body.classList.toggle('chat-open',_o);
+  if(w.classList.contains('open'))document.getElementById('chat-input').focus();
+}
+
+function addMsg(from,text){
+  var m=document.getElementById('chat-messages');
+  var d=document.createElement('div');
+  d.className='chat-msg '+(from==='user'?'chat-user':'chat-bot');
+  if(from==='user'){ d.textContent=text; }
+  else { d.innerHTML=text; }
+  m.appendChild(d);
+  m.scrollTop=m.scrollHeight;
+}
+
+function showTyping(){
+  var m=document.getElementById('chat-messages');
+  var d=document.createElement('div');
+  d.className='chat-msg chat-typing';
+  d.id='typing';
+  d.textContent='Typing...';
+  m.appendChild(d);
+  m.scrollTop=m.scrollHeight;
+}
+
+function hideTyping(){
+  var t=document.getElementById('typing');
+  if(t)t.remove();
+}
+
+function findAnswer(q){
+  var ql=q.toLowerCase().split(/\s+/);
+  var best=null, bestScore=0;
+  for(var i=0;i<chatKB.length;i++){
+    var score=0;
+    var keys=chatKB[i].keywords;
+    for(var j=0;j<keys.length;j++){
+      for(var w=0;w<ql.length;w++){
+        if(ql[w]===keys[j] || ql[w].indexOf(keys[j])!==-1) score+=2;
+      }
+    }
+    if(score>bestScore){ bestScore=score; best=chatKB[i]; }
+  }
+  if(best && bestScore>0) return best.answer;
+  return "That\'s a great question! I might not have the full details on that, but our team can definitely help. Give us a call at (+27) 11 822 7037 or email info@stielectrical.co.za and we\'ll get right back to you.";
+}
+
+function sendMsg(){
+  var inp=document.getElementById('chat-input');
+  var q=inp.value.trim();
+  if(!q)return;
+  addMsg('user',q);
+  inp.value='';
+  showTyping();
+  setTimeout(function(){
+    hideTyping();
+    addMsg('bot',findAnswer(q));
+  },800);
+}
+
+function askChip(q){
+  document.getElementById('chat-input').value=q;
+  sendMsg();
+}
+</script>
+
+<script>
+(function(){
+  var b=document.body;
+  var sync=function(){ b.classList.toggle('overlay-open', b.style.overflow==='hidden'); };
+  if (window.MutationObserver) {
+    new MutationObserver(sync).observe(b, {attributes:true, attributeFilter:['style']});
+  }
+  sync();
+})();
+</script>
+
+</body>
+</html>
