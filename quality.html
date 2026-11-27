@@ -320,7 +320,7 @@ tailwind.config = {
         <div><label class="label" for="c-phone">Phone</label><input id="c-phone" name="Phone" type="tel" class="field" autocomplete="tel"></div>
       </div>
       <div><label class="label" for="c-msg">Message *</label><textarea id="c-msg" name="Message" rows="4" class="field" required placeholder="Rating, core type, grade, dimensions or quantity."></textarea></div>
-      <div class="vpc-spam-check" style="margin-top:12px;margin-bottom:8px;"><label for="vpc-spam" class="label">Spam check: what is 2 + 7? *</label><input id="vpc-spam" type="text" inputmode="numeric" name="antispam_answer" required autocomplete="off" placeholder="Your answer" class="field"></div><button type="submit" class="btn-primary rounded-md px-8 py-4 font-semibold inline-flex items-center gap-2"><i class="fas fa-paper-plane"></i> Send message</button>
+      <div class="vpc-spam-check" style="margin-top:12px;margin-bottom:8px;"><label for="vpc-spam" class="label">Spam check: what is 7 + 1? *</label><input id="vpc-spam" type="text" inputmode="numeric" name="antispam_answer" required autocomplete="off" placeholder="Your answer" class="field"></div><button type="submit" class="btn-primary rounded-md px-8 py-4 font-semibold inline-flex items-center gap-2"><i class="fas fa-paper-plane"></i> Send message</button>
       <p class="form-status rounded-lg bg-primary-50 text-primary-800 px-4 py-3 text-sm" role="status"></p>
     </form>
   </div>
@@ -450,7 +450,7 @@ tailwind.config = {
 <script>
 (function(){
   var _lt=Date.now();
-  var _ans=9;
+  var _ans=8;
   document.querySelectorAll('form').forEach(function(f){
     f.addEventListener('submit',function(e){
       var hp=f.querySelector('[name="website_url_hp"]');
@@ -467,7 +467,7 @@ tailwind.config = {
 <style>
   #chatbot-btn { position:fixed; bottom:24px; right:24px; width:62px; height:62px; border-radius:50%; overflow:hidden; padding:0; display:flex; align-items:center; justify-content:center; background:#0e1814; color:#fff; border:2px solid #39b54a; cursor:pointer; box-shadow:0 4px 18px rgba(0,0,0,0.30); font-size:26px; z-index:1000; transition:transform .3s ease-out, box-shadow .3s ease-out, background-color .3s ease-out; }
   #chatbot-btn-logo { width:78%; height:78%; object-fit:contain; display:block; }
-  #chatbot-label { position:fixed; bottom:98px; right:24px; background:#39b54a; color:#ffffff; font-weight:700; font-size:13px; padding:8px 16px; border-radius:20px; cursor:pointer; z-index:1000; box-shadow:0 4px 14px rgba(0,0,0,0.28); white-space:nowrap; font-family:inherit; }
+  #chatbot-label { position:fixed; bottom:98px; right:24px; background:#39b54a; color:#111111; font-weight:700; font-size:13px; padding:8px 16px; border-radius:20px; cursor:pointer; z-index:1000; box-shadow:0 4px 14px rgba(0,0,0,0.28); white-space:nowrap; font-family:inherit; }
   #chatbot-btn:hover { transform:scale(1.1); box-shadow:0 6px 25px rgba(0,0,0,0.3); }
   #chatbot-window { position:fixed; bottom:100px; right:12px; width:min(360px,calc(100vw - 24px)); max-height:min(480px,calc(100dvh - 140px)); background:#fff; border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,0.15); z-index:1000; display:none; flex-direction:column; overflow:hidden; border:1px solid #e2e8f0; }
   #chatbot-window.open { display:flex; }
