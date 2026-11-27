@@ -46,7 +46,7 @@ tailwind.config = {
   @keyframes wave { to { transform:translateX(-120px) } }
   @keyframes spin { to { transform:rotate(360deg) } }
   @keyframes shimmer { from { background-position:0 0 } to { background-position:48px 0 } }
-  @keyframes pulse { 0% { box-shadow:0 0 0 0 rgba(57,181,74,.55) } 70% { box-shadow:0 0 0 16px rgba(57,181,74,0) } 100% { box-shadow:0 0 0 0 rgba(57,181,74,0) } }
+  @keyframes hubpulse { 0% { box-shadow:0 0 0 0 rgba(57,181,74,.55) } 70% { box-shadow:0 0 0 16px rgba(57,181,74,0) } 100% { box-shadow:0 0 0 0 rgba(57,181,74,0) } }
   @keyframes scan { 0% { transform:translateX(-10%) } 100% { transform:translateX(110%) } }
   @keyframes blink { 0%,100% { opacity:1 } 50% { opacity:.3 } }
   .fade-up { animation:fadeUp .9s cubic-bezier(.22,1,.36,1) both; }
@@ -168,7 +168,7 @@ tailwind.config = {
 
   #to-top { opacity:0; pointer-events:none; transform:translateY(12px); transition:opacity .35s ease-out, transform .35s ease-out; }
   #to-top.show { opacity:1; pointer-events:auto; transform:none; }
-  #call-float { position:fixed; left:22px; bottom:22px; width:56px; height:56px; border-radius:50%; background:#39b54a; color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; z-index:9998; animation:pulse 2.6s infinite; transition:transform .25s ease; }
+  #call-float { position:fixed; left:22px; bottom:22px; width:56px; height:56px; border-radius:50%; background:#39b54a; color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; z-index:9998; animation:hubpulse 2.6s infinite; transition:transform .25s ease; }
   @media (hover:hover) { #call-float:hover { transform:translateY(-3px) scale(1.05); } }
   #call-float .call-tip { position:absolute; left:66px; white-space:nowrap; background:#0e1814; color:#fff; font-size:.78rem; font-weight:600; padding:.4rem .7rem; border-radius:6px; opacity:0; transform:translateX(-6px); transition:border-color .25s ease-out, background-color .25s ease-out, transform .25s ease-out; pointer-events:none; }
   @media (hover:hover) { #call-float:hover .call-tip { opacity:1; transform:none; } }
@@ -413,9 +413,9 @@ tailwind.config = {
     </div>
 
     <div class="mt-16 grid md:grid-cols-3 gap-5">
-      <figure class="gal reveal relative rounded-2xl overflow-hidden aspect-[4/3]"><img src="./assets/slit-coil.jpg" alt="CRGO steel coil being slit" class="w-full h-full object-cover" loading="lazy"><figcaption class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-ink/90 to-transparent text-white font-display uppercase tracking-wide text-sm">Slit CRGO coil</figcaption></figure>
-      <figure class="gal reveal r2 relative rounded-2xl overflow-hidden aspect-[4/3]"><img src="./assets/laminations.jpg" alt="Stacked mitred CRGO laminations" class="w-full h-full object-cover" loading="lazy"><figcaption class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-ink/90 to-transparent text-white font-display uppercase tracking-wide text-sm">Mitred laminations</figcaption></figure>
-      <figure class="gal reveal r3 relative rounded-2xl overflow-hidden aspect-[4/3] bg-white border border-mist-dark"><img src="./assets/stacked-core.jpg" alt="Assembled three-phase stacked transformer core with clamps" class="w-full h-full object-contain p-4" loading="lazy"><figcaption class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-ink/90 to-transparent text-white font-display uppercase tracking-wide text-sm">Clamped core assembly</figcaption></figure>
+      <figure class="gal reveal relative rounded-2xl overflow-hidden aspect-[4/3]"><img src="./assets/slit-coil.jpg" alt="CRGO steel coil being slit" class="w-full h-full object-cover" loading="lazy"><figcaption class="absolute bottom-0 inset-x-0 p-4 bg-ink/90 text-white font-display uppercase tracking-wide text-sm">Slit CRGO coil</figcaption></figure>
+      <figure class="gal reveal r2 relative rounded-2xl overflow-hidden aspect-[4/3]"><img src="./assets/laminations.jpg" alt="Stacked mitred CRGO laminations" class="w-full h-full object-cover" loading="lazy"><figcaption class="absolute bottom-0 inset-x-0 p-4 bg-ink/90 text-white font-display uppercase tracking-wide text-sm">Mitred laminations</figcaption></figure>
+      <figure class="gal reveal r3 relative rounded-2xl overflow-hidden aspect-[4/3] bg-white border border-mist-dark"><img src="./assets/stacked-core.jpg" alt="Assembled three-phase stacked transformer core with clamps" class="w-full h-full object-contain p-4" loading="lazy"><figcaption class="absolute bottom-0 inset-x-0 p-4 bg-ink/90 text-white font-display uppercase tracking-wide text-sm">Clamped core assembly</figcaption></figure>
     </div>
   </div>
 </section>
@@ -434,7 +434,7 @@ tailwind.config = {
 
     <div class="mt-14 grid lg:grid-cols-[1fr_auto_1fr_auto_1fr] gap-6 items-stretch">
       <div class="gate reveal rounded-2xl border border-white/10 bg-ink-900/80 p-7">
-        <div class="flex items-center gap-3"><span class="w-11 h-11 rounded-lg grad-bg flex items-center justify-center"><i class="fas fa-microscope"></i></span><div><div class="text-xs uppercase tracking-[.18em] text-primary-300 font-semibold">Gate 1</div><h3 class="font-display uppercase text-xl font-semibold">Prime material in</h3></div></div>
+        <div class="flex items-center gap-3"><span class="w-11 h-11 rounded-lg grad-bg flex items-center justify-center"><i class="fas fa-microscope"></i></span><div><h3 class="font-display uppercase text-xl font-semibold">Gate 1 · Prime material in</h3></div></div>
         <p class="mt-4 text-sm text-white/60">Every roll is checked for defects by our engineers and tested on:</p>
         <div class="mt-4">
           <div class="check-row"><span class="check-led"></span>Thickness</div>
@@ -446,7 +446,7 @@ tailwind.config = {
       </div>
       <div class="hidden lg:flex items-center gate-arrow reveal"><i class="fas fa-chevron-right"></i></div>
       <div class="gate reveal r2 rounded-2xl border border-white/10 bg-ink-900/80 p-7">
-        <div class="flex items-center gap-3"><span class="w-11 h-11 rounded-lg grad-bg flex items-center justify-center"><i class="fas fa-scissors"></i></span><div><div class="text-xs uppercase tracking-[.18em] text-primary-300 font-semibold">Gate 2</div><h3 class="font-display uppercase text-xl font-semibold">Supervised cutting</h3></div></div>
+        <div class="flex items-center gap-3"><span class="w-11 h-11 rounded-lg grad-bg flex items-center justify-center"><i class="fas fa-scissors"></i></span><div><h3 class="font-display uppercase text-xl font-semibold">Gate 2 · Supervised cutting</h3></div></div>
         <p class="mt-4 text-sm text-white/60">Highly experienced personnel monitor the cut and check:</p>
         <div class="mt-4">
           <div class="check-row"><span class="check-led"></span>Burr level</div>
@@ -457,7 +457,7 @@ tailwind.config = {
       </div>
       <div class="hidden lg:flex items-center gate-arrow reveal r2"><i class="fas fa-chevron-right"></i></div>
       <div class="gate reveal r3 rounded-2xl border border-primary/40 bg-primary/10 p-7">
-        <div class="flex items-center gap-3"><span class="w-11 h-11 rounded-lg bg-white text-primary-700 flex items-center justify-center"><i class="fas fa-certificate"></i></span><div><div class="text-xs uppercase tracking-[.18em] text-primary-300 font-semibold">Gate 3</div><h3 class="font-display uppercase text-xl font-semibold">Stacked &amp; certified</h3></div></div>
+        <div class="flex items-center gap-3"><span class="w-11 h-11 rounded-lg bg-white text-primary-700 flex items-center justify-center"><i class="fas fa-certificate"></i></span><div><h3 class="font-display uppercase text-xl font-semibold">Gate 3 · Stacked &amp; certified</h3></div></div>
         <p class="mt-4 text-sm text-white/60">Cores are stacked by hand, layer by layer, with precision monitoring throughout:</p>
         <div class="mt-4">
           <div class="check-row"><span class="check-led"></span>Precision stacking, every layer</div>
@@ -536,7 +536,7 @@ tailwind.config = {
             <div class="flex justify-between font-semibold text-ink"><span>Butt join</span><span class="text-primary-700">2.5 kVA – 5000 kVA</span></div>
             <div class="range-track mt-2"><div class="range-fill" style="left:0;right:38%;transition-delay:.25s"></div></div>
           </div>
-          <div class="flex justify-between text-[.7rem] uppercase tracking-[.14em] text-steel-500 font-semibold"><span>kVA</span><span>MVA</span></div>
+          <div class="flex justify-between text-[.7rem] uppercase tracking-[.14em] text-steel-600 font-semibold"><span>kVA</span><span>MVA</span></div>
           <p class="text-xs text-steel-500">Bar lengths are illustrative of the span, not to scale.</p>
         </div>
       </div>
@@ -549,7 +549,7 @@ tailwind.config = {
         <h4 class="mt-8 font-display uppercase text-base font-semibold text-ink">Hole sizes available</h4>
         <div class="mt-4 flex flex-wrap gap-2.5 items-end">
           <span class="hole w-9 h-9 text-[.7rem]">8</span><span class="hole w-10 h-10 text-[.72rem]">13</span><span class="hole w-11 h-11 text-xs">16</span><span class="hole w-11 h-11 text-xs">18</span><span class="hole w-12 h-12 text-xs">20</span><span class="hole w-12 h-12 text-xs">22</span><span class="hole w-[3.25rem] h-[3.25rem] text-sm">24</span><span class="hole w-[3.25rem] h-[3.25rem] text-sm">26</span><span class="hole w-14 h-14 text-sm">28</span><span class="hole w-14 h-14 text-sm">30</span><span class="hole w-[3.75rem] h-[3.75rem] text-sm">34</span>
-          <span class="text-xs text-steel-500 ml-1 mb-1">mm · or no holes</span>
+          <span class="text-xs text-steel-600 ml-1 mb-1">mm · or no holes</span>
         </div>
       </div>
     </div>
@@ -629,14 +629,14 @@ tailwind.config = {
         <div class="orbit spin" id="orbit-outer"></div>
         <div class="orbit" style="inset:18%"></div>
         <div class="orbit" style="inset:34%; border-style:solid; border-color:rgba(57,181,74,.25)"></div>
-        <div class="absolute inset-[38%] rounded-full grad-bg flex flex-col items-center justify-center text-white shadow-2xl" style="animation:pulse 2.6s infinite">
+        <div class="absolute inset-[38%] rounded-full flex flex-col items-center justify-center text-white shadow-2xl" style="background:linear-gradient(135deg,#06752e,#0b5a27);animation:hubpulse 2.6s infinite">
           <img src="./assets/st-glyph.png" alt="" aria-hidden="true" class="w-3/4">
           <span class="text-[.6rem] uppercase tracking-[.16em] mt-1">Chloorkop</span>
         </div>
         <span class="absolute top-[4%] left-1/2 -translate-x-1/2 text-xs font-display uppercase tracking-[.18em] text-steel-500 bg-white px-2">SADC region</span>
         <span class="absolute top-[20%] left-1/2 -translate-x-1/2 text-xs font-display uppercase tracking-[.18em] text-primary-700 bg-white px-2">South Africa</span>
       </div>
-      <p class="mt-4 text-center text-[.7rem] uppercase tracking-[.16em] text-steel-500 font-semibold">40 dots, one per client company · positions illustrative</p>
+      <p class="mt-4 text-center text-[.7rem] uppercase tracking-[.16em] text-steel-600 font-semibold">40 dots, one per client company · positions illustrative</p>
     </div>
   </div>
 </section>
@@ -712,7 +712,7 @@ tailwind.config = {
 <!-- ============ BOOKING / CTA ============ -->
 <section id="booking" class="relative py-24 overflow-hidden bg-ink">
   <div class="parallax-band absolute inset-0" style="background-image:url('./assets/coils-warehouse.jpg')"></div>
-  <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(110deg,rgba(8,16,12,.96) 0%,rgba(11,90,39,.88) 60%,rgba(57,181,74,.7) 100%)"></div>
+  <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(110deg,rgba(8,16,12,.96) 0%,rgba(11,90,39,.92) 60%,rgba(6,117,46,.9) 100%)"></div>
   <div class="lam-tex absolute inset-0 pointer-events-none"></div>
   <div class="relative max-w-5xl mx-auto px-5 lg:px-8 text-center text-white reveal">
     <h2 class="mt-5 font-display font-semibold uppercase text-4xl sm:text-5xl leading-[1.05]">Send us your core design. <span class="text-primary-300">We'll quote it.</span></h2>
@@ -766,7 +766,7 @@ tailwind.config = {
             </select></div>
         </div>
         <div><label class="label" for="c-msg">Message *</label><textarea id="c-msg" name="Message" rows="5" class="field" required placeholder="Rating, core type, grade, dimensions or quantity."></textarea></div>
-        <div class="vpc-spam-check" style="margin-top:12px;margin-bottom:8px;"><label for="vpc-spam" class="label">Spam check: what is 6 + 9? *</label><input id="vpc-spam" type="text" inputmode="numeric" name="antispam_answer" required autocomplete="off" placeholder="Your answer" class="field"></div><button type="submit" class="btn-primary w-full sm:w-auto rounded-md px-8 py-4 font-semibold inline-flex items-center justify-center gap-2"><i class="fas fa-paper-plane"></i> Send message</button>
+        <div class="vpc-spam-check" style="margin-top:12px;margin-bottom:8px;"><label for="vpc-spam" class="label">Spam check: what is 2 + 8? *</label><input id="vpc-spam" type="text" inputmode="numeric" name="antispam_answer" required autocomplete="off" placeholder="Your answer" class="field"></div><button type="submit" class="btn-primary w-full sm:w-auto rounded-md px-8 py-4 font-semibold inline-flex items-center justify-center gap-2"><i class="fas fa-paper-plane"></i> Send message</button>
         <p class="form-status rounded-lg bg-primary-50 text-primary-800 px-4 py-3 text-sm" role="status"></p>
       </form>
     </div>
@@ -899,7 +899,7 @@ tailwind.config = {
 <script>
 (function(){
   var _lt=Date.now();
-  var _ans=15;
+  var _ans=10;
   document.querySelectorAll('form').forEach(function(f){
     f.addEventListener('submit',function(e){
       var hp=f.querySelector('[name="website_url_hp"]');

@@ -46,7 +46,7 @@ tailwind.config = {
   @keyframes wave { to { transform:translateX(-120px) } }
   @keyframes spin { to { transform:rotate(360deg) } }
   @keyframes shimmer { from { background-position:0 0 } to { background-position:48px 0 } }
-  @keyframes pulse { 0% { box-shadow:0 0 0 0 rgba(57,181,74,.55) } 70% { box-shadow:0 0 0 16px rgba(57,181,74,0) } 100% { box-shadow:0 0 0 0 rgba(57,181,74,0) } }
+  @keyframes hubpulse { 0% { box-shadow:0 0 0 0 rgba(57,181,74,.55) } 70% { box-shadow:0 0 0 16px rgba(57,181,74,0) } 100% { box-shadow:0 0 0 0 rgba(57,181,74,0) } }
   @keyframes scan { 0% { transform:translateX(-10%) } 100% { transform:translateX(110%) } }
   @keyframes blink { 0%,100% { opacity:1 } 50% { opacity:.3 } }
   .fade-up { animation:fadeUp .9s cubic-bezier(.22,1,.36,1) both; }
@@ -168,7 +168,7 @@ tailwind.config = {
 
   #to-top { opacity:0; pointer-events:none; transform:translateY(12px); transition:opacity .35s ease-out, transform .35s ease-out; }
   #to-top.show { opacity:1; pointer-events:auto; transform:none; }
-  #call-float { position:fixed; left:22px; bottom:22px; width:56px; height:56px; border-radius:50%; background:#39b54a; color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; z-index:9998; animation:pulse 2.6s infinite; transition:transform .25s ease; }
+  #call-float { position:fixed; left:22px; bottom:22px; width:56px; height:56px; border-radius:50%; background:#39b54a; color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; z-index:9998; animation:hubpulse 2.6s infinite; transition:transform .25s ease; }
   @media (hover:hover) { #call-float:hover { transform:translateY(-3px) scale(1.05); } }
   #call-float .call-tip { position:absolute; left:66px; white-space:nowrap; background:#0e1814; color:#fff; font-size:.78rem; font-weight:600; padding:.4rem .7rem; border-radius:6px; opacity:0; transform:translateX(-6px); transition:border-color .25s ease-out, background-color .25s ease-out, transform .25s ease-out; pointer-events:none; }
   @media (hover:hover) { #call-float:hover .call-tip { opacity:1; transform:none; } }
@@ -370,7 +370,7 @@ tailwind.config = {
         <div><label class="label" for="c-phone">Phone</label><input id="c-phone" name="Phone" type="tel" class="field" autocomplete="tel"></div>
       </div>
       <div><label class="label" for="c-msg">Message *</label><textarea id="c-msg" name="Message" rows="4" class="field" required placeholder="Rating, core type, grade, dimensions or quantity."></textarea></div>
-      <div class="vpc-spam-check" style="margin-top:12px;margin-bottom:8px;"><label for="vpc-spam" class="label">Spam check: what is 2 + 9? *</label><input id="vpc-spam" type="text" inputmode="numeric" name="antispam_answer" required autocomplete="off" placeholder="Your answer" class="field"></div><button type="submit" class="btn-primary rounded-md px-8 py-4 font-semibold inline-flex items-center gap-2"><i class="fas fa-paper-plane"></i> Send message</button>
+      <div class="vpc-spam-check" style="margin-top:12px;margin-bottom:8px;"><label for="vpc-spam" class="label">Spam check: what is 5 + 9? *</label><input id="vpc-spam" type="text" inputmode="numeric" name="antispam_answer" required autocomplete="off" placeholder="Your answer" class="field"></div><button type="submit" class="btn-primary rounded-md px-8 py-4 font-semibold inline-flex items-center gap-2"><i class="fas fa-paper-plane"></i> Send message</button>
       <p class="form-status rounded-lg bg-primary-50 text-primary-800 px-4 py-3 text-sm" role="status"></p>
     </form>
   </div>
@@ -500,7 +500,7 @@ tailwind.config = {
 <script>
 (function(){
   var _lt=Date.now();
-  var _ans=11;
+  var _ans=14;
   document.querySelectorAll('form').forEach(function(f){
     f.addEventListener('submit',function(e){
       var hp=f.querySelector('[name="website_url_hp"]');
