@@ -56,7 +56,8 @@ tailwind.config = {
   .reveal.in { opacity:1; transform:none; }
   .reveal.r2 { transition-delay:.1s } .reveal.r3 { transition-delay:.2s } .reveal.r4 { transition-delay:.3s }
 
-  .grad-text { background:linear-gradient(90deg,#55c264,#39b54a 45%,#1bae70); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .grad-text { color:#06752e; }
+  .text-white .grad-text, .bg-ink .grad-text { color:#5fd06f; }
   .grad-bg { background:linear-gradient(135deg,#39b54a 0%,#2a943a 55%,#06752e 100%); }
   .steel-bg { background:linear-gradient(135deg,#eef0ef 0%,#d9dcdb 100%); }
 
@@ -64,15 +65,17 @@ tailwind.config = {
   .lam-tex { background-image:repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 2px, transparent 2px 14px); }
   .lam-tex-light { background-image:repeating-linear-gradient(135deg, rgba(14,24,20,.035) 0 2px, transparent 2px 14px); }
 
-  .section-badge { display:inline-flex; align-items:center; gap:.5rem; padding:.42rem .95rem; border-radius:4px; font-family:Oswald,sans-serif; font-size:.78rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:#06752e; background:#eefaef; border-left:3px solid #39b54a; }
-  .section-badge.dark { color:#ade5b4; background:rgba(57,181,74,.12); }
   .accent-divider { width:84px; height:4px; background:repeating-linear-gradient(90deg,#39b54a 0 18px,transparent 18px 24px); }
 
-  .btn-primary { background:#39b54a; color:#fff; transition:transform .25s ease, box-shadow .25s ease, background .25s ease; box-shadow:0 10px 26px -10px rgba(57,181,74,.7); }
-  .btn-primary:hover { background:#2a943a; transform:translateY(-2px); box-shadow:0 16px 32px -12px rgba(57,181,74,.8); }
-  .btn-outline { border:1.5px solid rgba(255,255,255,.45); color:#fff; transition:all .25s ease; }
+  ::selection { background:#39b54a; color:#0e1814; }
+  :focus-visible { outline:2px solid #39b54a; outline-offset:3px; border-radius:4px; }
+  a, button, summary, label { -webkit-tap-highlight-color:transparent; }
+  .btn-primary:active, .btn-outline:active, .btn-dark:active, button:active { transform:scale(.97); }
+  .btn-primary { background:#06752e; color:#fff; transition:transform .25s cubic-bezier(.23,1,.32,1), box-shadow .25s ease-out, background-color .2s ease-out; box-shadow:0 10px 26px -10px rgba(6,117,46,.7); }
+  @media (hover:hover) { .btn-primary:hover { background:#055f25; transform:translateY(-2px); box-shadow:0 16px 32px -12px rgba(6,117,46,.8); } }
+  .btn-outline { border:1.5px solid rgba(255,255,255,.45); color:#fff; transition:background-color .25s ease-out, color .25s ease-out, border-color .25s ease-out, transform .2s ease-out; }
   .btn-outline:hover { background:#fff; color:#0e1814; border-color:#fff; }
-  .btn-dark { border:1.5px solid #0e1814; color:#0e1814; transition:all .25s ease; }
+  .btn-dark { border:1.5px solid #0e1814; color:#0e1814; transition:background-color .25s ease-out, color .25s ease-out, transform .2s ease-out; }
   .btn-dark:hover { background:#0e1814; color:#fff; }
 
   /* Nav */
@@ -85,7 +88,7 @@ tailwind.config = {
   #main-nav.scrolled .nav-link { color:#1d3328; }
   #main-nav.scrolled .nav-link:hover { color:#06752e; }
   #main-nav .logo-dark { display:none; } #main-nav.scrolled .logo-dark { display:block; } #main-nav.scrolled .logo-light { display:none; }
-  .burger-line { display:block; width:24px; height:2px; background:#fff; border-radius:2px; transition:all .3s ease; }
+  .burger-line { display:block; width:24px; height:2px; background:#fff; border-radius:2px; transition:transform .3s ease-out, opacity .3s ease-out; }
   #main-nav.scrolled .burger-line { background:#0e1814; }
   #burger.open .l1 { transform:translateY(6px) rotate(45deg); } #burger.open .l2 { opacity:0; } #burger.open .l3 { transform:translateY(-6px) rotate(-45deg); }
   #mobile-menu { max-height:0; overflow:hidden; transition:max-height .4s ease; }
@@ -100,18 +103,18 @@ tailwind.config = {
 
   /* Stats ring */
   .stat-card { transition:transform .3s ease, border-color .3s ease; }
-  .stat-card:hover { transform:translateY(-4px); border-color:rgba(57,181,74,.55); }
+  @media (hover:hover) { .stat-card:hover { transform:translateY(-4px); border-color:rgba(57,181,74,.55); } }
 
   /* Coil-to-core line */
   .line-track { position:absolute; left:6%; right:6%; top:62px; height:6px; border-radius:3px; background:repeating-linear-gradient(90deg,#39b54a 0 24px,#ade5b4 24px 48px); animation:shimmer 1.4s linear infinite; }
   .station { position:relative; z-index:1; }
   .station-disc { width:124px; height:124px; border-radius:50%; background:#fff; border:2px solid #d6f2d9; box-shadow:0 0 0 10px rgba(57,181,74,.06); display:flex; align-items:center; justify-content:center; transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease; }
-  .station:hover .station-disc { transform:translateY(-5px); box-shadow:0 0 0 10px rgba(57,181,74,.12), 0 20px 36px -14px rgba(6,117,46,.55); }
+  @media (hover:hover) { .station:hover .station-disc { transform:translateY(-5px); box-shadow:0 0 0 10px rgba(57,181,74,.12), 0 20px 36px -14px rgba(6,117,46,.55); } }
   .station-num { position:absolute; top:-6px; left:50%; transform:translateX(-50%); width:34px; height:34px; border-radius:6px; background:#0e1814; color:#7fd48a; font-family:Oswald,sans-serif; font-weight:600; display:flex; align-items:center; justify-content:center; border:3px solid #fff; }
 
   /* Quality gates */
   .gate { transition:transform .3s ease, box-shadow .3s ease; }
-  .gate:hover { transform:translateY(-4px); box-shadow:0 24px 46px -20px rgba(6,117,46,.45); }
+  @media (hover:hover) { .gate:hover { transform:translateY(-4px); box-shadow:0 24px 46px -20px rgba(6,117,46,.45); } }
   .check-row { display:flex; align-items:center; gap:.65rem; padding:.55rem 0; border-bottom:1px dashed rgba(255,255,255,.12); }
   .check-row:last-child { border-bottom:none; }
   .check-led { width:10px; height:10px; border-radius:50%; background:#39b54a; box-shadow:0 0 10px #39b54a; animation:blink 2.4s ease-in-out infinite; flex-shrink:0; }
@@ -119,7 +122,7 @@ tailwind.config = {
 
   /* Product cards */
   .prod { transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease; }
-  .prod:hover { transform:translateY(-5px); border-color:#ade5b4; box-shadow:0 26px 50px -22px rgba(14,24,20,.35); }
+  @media (hover:hover) { .prod:hover { transform:translateY(-5px); border-color:#ade5b4; box-shadow:0 26px 50px -22px rgba(14,24,20,.35); } }
   .prod svg .lam { stroke:#4e5652; }
   .prod:hover svg .lam { stroke:#06752e; }
   .prod svg * { transition:stroke .3s ease, fill .3s ease; }
@@ -132,11 +135,11 @@ tailwind.config = {
   .ruler::after { content:''; position:absolute; left:0; right:0; top:0; height:22px; background-image:repeating-linear-gradient(90deg,#4e5652 0 2px,transparent 2px 100%); background-size:calc(100%/11.6) 22px; background-repeat:repeat-x; }
   .ruler .slit { position:absolute; top:-2px; height:46px; width:3px; background:#39b54a; box-shadow:0 0 12px #39b54a; animation:scan 5s ease-in-out infinite alternate; }
   .hole { display:inline-flex; align-items:center; justify-content:center; border-radius:50%; border:2px solid #39b54a; background:#fff; color:#06752e; font-family:Oswald,sans-serif; font-weight:500; transition:transform .25s ease, background .25s ease, color .25s ease; }
-  .hole:hover { transform:scale(1.12); background:#39b54a; color:#fff; }
+  @media (hover:hover) { .hole:hover { transform:scale(1.12); background:#39b54a; color:#fff; } }
 
   /* Grade chips */
-  .grade { font-family:Oswald,sans-serif; letter-spacing:.06em; border:1.5px solid rgba(255,255,255,.18); background:rgba(255,255,255,.04); transition:all .25s ease; }
-  .grade:hover { border-color:#39b54a; background:rgba(57,181,74,.16); transform:translateY(-3px); }
+  .grade { font-family:Oswald,sans-serif; letter-spacing:.06em; border:1.5px solid rgba(255,255,255,.18); background:rgba(255,255,255,.04); transition:border-color .25s ease-out, background-color .25s ease-out, transform .25s ease-out; }
+  @media (hover:hover) { .grade:hover { border-color:#39b54a; background:rgba(57,181,74,.16); transform:translateY(-3px); } }
 
   /* Reach hub */
   .orbit { position:absolute; inset:0; border-radius:50%; border:1.5px dashed rgba(57,181,74,.35); }
@@ -145,10 +148,10 @@ tailwind.config = {
 
   /* Loss chain */
   .chain-node { width:86px; height:86px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.6rem; color:#06752e; background:#fff; border:2px solid #ade5b4; box-shadow:0 14px 30px -16px rgba(6,117,46,.5); transition:transform .3s ease; }
-  .chain-step:hover .chain-node { transform:scale(1.08); }
+  @media (hover:hover) { .chain-step:hover .chain-node { transform:scale(1.08); } }
 
   .gal img { transition:transform 1s cubic-bezier(.22,1,.36,1); }
-  .gal:hover img { transform:scale(1.07); }
+  @media (hover:hover) { .gal:hover img { transform:scale(1.07); } }
 
   .faq-item .faq-answer { max-height:0; overflow:hidden; transition:max-height .45s cubic-bezier(.22,1,.36,1); }
   .faq-item.open .faq-answer { max-height:380px; }
@@ -156,19 +159,19 @@ tailwind.config = {
   .faq-item.open .chev { transform:rotate(180deg); }
   .faq-item.open { border-color:#ade5b4; box-shadow:0 12px 32px -14px rgba(6,117,46,.35); }
 
-  .field { width:100%; border:1.5px solid #d9dcdb; border-radius:8px; padding:.8rem 1rem; font:inherit; font-size:.95rem; background:#fff; color:#1d3328; transition:border-color .2s ease, box-shadow .2s ease; }
+  .field { width:100%; border:1.5px solid #d9dcdb; border-radius:8px; padding:.8rem 1rem; font:inherit; font-size:1rem; background:#fff; color:#1d3328; transition:border-color .2s ease, box-shadow .2s ease; }
   .field:focus { outline:none; border-color:#39b54a; box-shadow:0 0 0 4px rgba(57,181,74,.15); }
   .label { display:block; font-size:.82rem; font-weight:600; color:#1d3328; margin-bottom:.4rem; }
 
   .parallax-band { background-size:cover; background-position:center; background-attachment:fixed; }
   @media (max-width:1024px) { .parallax-band { background-attachment:scroll; } }
 
-  #to-top { opacity:0; pointer-events:none; transform:translateY(12px); transition:all .35s ease; }
+  #to-top { opacity:0; pointer-events:none; transform:translateY(12px); transition:opacity .35s ease-out, transform .35s ease-out; }
   #to-top.show { opacity:1; pointer-events:auto; transform:none; }
   #call-float { position:fixed; left:22px; bottom:22px; width:56px; height:56px; border-radius:50%; background:#39b54a; color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; z-index:9998; animation:pulse 2.6s infinite; transition:transform .25s ease; }
-  #call-float:hover { transform:translateY(-3px) scale(1.05); }
-  #call-float .call-tip { position:absolute; left:66px; white-space:nowrap; background:#0e1814; color:#fff; font-size:.78rem; font-weight:600; padding:.4rem .7rem; border-radius:6px; opacity:0; transform:translateX(-6px); transition:all .25s ease; pointer-events:none; }
-  #call-float:hover .call-tip { opacity:1; transform:none; }
+  @media (hover:hover) { #call-float:hover { transform:translateY(-3px) scale(1.05); } }
+  #call-float .call-tip { position:absolute; left:66px; white-space:nowrap; background:#0e1814; color:#fff; font-size:.78rem; font-weight:600; padding:.4rem .7rem; border-radius:6px; opacity:0; transform:translateX(-6px); transition:border-color .25s ease-out, background-color .25s ease-out, transform .25s ease-out; pointer-events:none; }
+  @media (hover:hover) { #call-float:hover .call-tip { opacity:1; transform:none; } }
 
   section[id] { scroll-margin-top:80px; }
   .form-status { display:none; }
@@ -226,9 +229,8 @@ tailwind.config = {
   <div class="lam-tex absolute inset-0 pointer-events-none"></div>
   <div class="relative max-w-7xl mx-auto px-5 lg:px-8 pt-32 pb-24 grid lg:grid-cols-2 gap-14 items-center w-full">
     <div class="text-white">
-      <div class="section-badge dark fade-up"><i class="fas fa-flag text-xs"></i> Proudly South African · Est. 2010</div>
       <h1 class="mt-6 font-display font-semibold uppercase text-[2.6rem] sm:text-6xl lg:text-[4.1rem] leading-[1.02] fade-up d1">Transformer cores <span class="grad-text">built to cut losses.</span></h1>
-      <p class="mt-6 text-lg sm:text-xl text-white/75 max-w-xl leading-relaxed fade-up d2">STI Electrical imports Cold Rolled Grain Oriented (CRGO) electrical steel and turns it into slit coils, laminations and complete, loss-tested transformer cores, from 5&nbsp;kVA to 80&nbsp;MVA.</p>
+      <p class="mt-6 text-lg sm:text-xl text-white/75 max-w-xl leading-relaxed fade-up d2">STI Electrical imports Cold Rolled Grain Oriented (CRGO) electrical steel and turns it into slit coils, laminations and complete, loss-tested transformer cores, from 5&nbsp;kVA to 80&nbsp;MVA. Proudly South African since 2010.</p>
       <div class="mt-9 flex flex-wrap gap-4 fade-up d3">
         <a href="#booking" class="btn-primary rounded-md px-7 py-4 font-semibold inline-flex items-center gap-2"><i class="fas fa-file-signature"></i> Request a quote</a>
         <a href="#process" class="btn-outline rounded-md px-7 py-4 font-semibold inline-flex items-center gap-2"><i class="fas fa-industry"></i> See how we work</a>
@@ -326,7 +328,6 @@ tailwind.config = {
   <div class="lam-tex-light absolute inset-0 pointer-events-none"></div>
   <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
     <div class="text-center max-w-3xl mx-auto reveal">
-      <div class="section-badge"><i class="fas fa-route text-xs"></i> Our experience</div>
       <h2 class="mt-5 font-display font-semibold uppercase text-4xl sm:text-5xl leading-[1.05] text-ink">From CRGO roll to <span class="grad-text">certified core</span></h2>
       <div class="accent-divider mx-auto mt-6"></div>
       <p class="mt-6 text-lg text-steel-600">Six stations, one roof. Every step is run in our Chloorkop plant, under the eye of experienced personnel.</p>
@@ -407,7 +408,6 @@ tailwind.config = {
   <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
     <div class="grid lg:grid-cols-2 gap-10 items-end">
       <div class="reveal">
-        <div class="section-badge dark"><i class="fas fa-shield-halved text-xs"></i> Standards &amp; quality</div>
         <h2 class="mt-5 font-display font-semibold uppercase text-4xl sm:text-5xl leading-[1.05]">Three quality gates <span class="grad-text">on every core</span></h2>
       </div>
       <p class="reveal r2 text-lg text-white/70 leading-relaxed">A good core doesn't only reduce load losses. It gives the finished transformer a longer lifespan and a lower running cost. That's why professionals check quality throughout manufacturing.</p>
@@ -456,7 +456,6 @@ tailwind.config = {
 <section id="products" class="relative py-24 lg:py-32 bg-mist overflow-hidden">
   <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
     <div class="text-center max-w-3xl mx-auto reveal">
-      <div class="section-badge"><i class="fas fa-cubes text-xs"></i> Products &amp; services</div>
       <h2 class="mt-5 font-display font-semibold uppercase text-4xl sm:text-5xl leading-[1.05] text-ink">Core designs for <span class="grad-text">any transformer</span></h2>
       <div class="accent-divider mx-auto mt-6"></div>
       <p class="mt-6 text-lg text-steel-600">From big power transformers to smaller distribution units, we produce a core to suit your design. No job is too big or too small.</p>
@@ -545,7 +544,6 @@ tailwind.config = {
   <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(90deg,#08100c 0%,rgba(8,16,12,.88) 55%,rgba(8,16,12,.55) 100%)"></div>
   <div class="relative max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-14 items-center">
     <div class="reveal">
-      <div class="section-badge dark"><i class="fas fa-warehouse text-xs"></i> Material &amp; availability</div>
       <h2 class="mt-5 font-display font-semibold uppercase text-4xl sm:text-5xl leading-[1.05]">CRGO steel <span class="grad-text">on the floor</span>, not on order</h2>
       <p class="mt-6 text-lg text-white/70 leading-relaxed">We keep a large stock of Cold Rolled Grain Oriented steel, also known as electrical or silicon steel, in various grades. Other grades are held from time to time, and any specialised grade can be imported at a moment's notice.</p>
       <h3 class="mt-9 text-xs uppercase tracking-[.2em] text-primary-300 font-semibold">Always in stock</h3>
@@ -590,7 +588,6 @@ tailwind.config = {
       <div class="absolute -bottom-6 -right-2 sm:right-6 rounded-xl bg-ink text-white px-6 py-4 shadow-2xl"><div class="font-display text-3xl font-semibold text-primary-400">Since 2010</div><div class="text-xs uppercase tracking-[.16em] text-white/60">Proudly South African</div></div>
     </div>
     <div class="reveal r2">
-      <div class="section-badge"><i class="fas fa-industry text-xs"></i> About us</div>
       <h2 class="mt-5 font-display font-semibold uppercase text-4xl sm:text-5xl leading-[1.05] text-ink">Quality and customer satisfaction <span class="grad-text">come first</span></h2>
       <p class="mt-6 text-lg text-steel-600 leading-relaxed">Since the start, STI Electrical has focused on producing quality products that customers can rely on. With South Africa's growing electrical demand, there is more and more pressure to build reliable, cost-effective transformers. Whatever you need, from a big power transformer to a smaller distribution transformer, we can produce a core to suit it.</p>
       <div class="mt-8 grid sm:grid-cols-3 gap-4">
@@ -604,7 +601,6 @@ tailwind.config = {
   <!-- Reach hub -->
   <div class="relative max-w-7xl mx-auto px-5 lg:px-8 mt-28 grid lg:grid-cols-2 gap-14 items-center">
     <div class="reveal order-2 lg:order-1">
-      <div class="section-badge"><i class="fas fa-earth-africa text-xs"></i> Our reach</div>
       <h2 class="mt-5 font-display font-semibold uppercase text-4xl sm:text-5xl leading-[1.05] text-ink">Supplying <span class="grad-text">40 companies</span> across the SADC region</h2>
       <p class="mt-6 text-lg text-steel-600 leading-relaxed">Products go to every corner of South Africa and across the SADC region, and everything we offer complies with international quality standards.</p>
       <a href="#booking" class="mt-8 btn-primary rounded-md px-7 py-4 font-semibold inline-flex items-center gap-2"><i class="fas fa-file-signature"></i> Talk to our team</a>
@@ -631,7 +627,6 @@ tailwind.config = {
   <div class="lam-tex-light absolute inset-0 pointer-events-none"></div>
   <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
     <div class="text-center max-w-3xl mx-auto reveal">
-      <div class="section-badge"><i class="fas fa-leaf text-xs"></i> Our vision</div>
       <h2 class="mt-5 font-display font-semibold uppercase text-4xl sm:text-5xl leading-[1.05] text-ink">Better cores, <span class="grad-text">a lighter footprint</span></h2>
       <p class="mt-6 text-lg text-steel-600">We want to see South Africa prosper and use its resources at an optimum level, by producing high-quality products that reduce electrical losses.</p>
     </div>
@@ -650,7 +645,6 @@ tailwind.config = {
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="flex flex-wrap items-end justify-between gap-6 reveal">
       <div>
-        <div class="section-badge"><i class="fas fa-images text-xs"></i> Inside the plant</div>
         <h2 class="mt-5 font-display font-semibold uppercase text-4xl sm:text-5xl leading-[1.05] text-ink">Our works</h2>
       </div>
       <p class="max-w-md text-steel-600">Coils, laminations and cores on the floor at 5455 Proton Industrial Park, Chloorkop.</p>
@@ -669,7 +663,6 @@ tailwind.config = {
 <section id="faq" class="relative py-24 lg:py-32 bg-mist">
   <div class="max-w-3xl mx-auto px-5 lg:px-8">
     <div class="text-center reveal">
-      <div class="section-badge"><i class="fas fa-circle-question text-xs"></i> FAQ</div>
       <h2 class="mt-5 font-display font-semibold uppercase text-4xl sm:text-5xl leading-[1.05] text-ink">Frequently asked questions</h2>
     </div>
     <div class="mt-12 space-y-4">
@@ -698,12 +691,11 @@ tailwind.config = {
 </section>
 
 <!-- ============ BOOKING / CTA ============ -->
-<section id="booking" class="relative py-24 overflow-hidden">
+<section id="booking" class="relative py-24 overflow-hidden bg-ink">
   <div class="parallax-band absolute inset-0" style="background-image:url('./assets/coils-warehouse.jpg')"></div>
   <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(110deg,rgba(8,16,12,.96) 0%,rgba(11,90,39,.88) 60%,rgba(57,181,74,.7) 100%)"></div>
   <div class="lam-tex absolute inset-0 pointer-events-none"></div>
   <div class="relative max-w-5xl mx-auto px-5 lg:px-8 text-center text-white reveal">
-    <div class="section-badge dark"><i class="fas fa-file-signature text-xs"></i> Enquiries &amp; quotations</div>
     <h2 class="mt-5 font-display font-semibold uppercase text-4xl sm:text-5xl leading-[1.05]">Send us your core design. <span class="text-primary-300">We'll quote it.</span></h2>
     <p class="mt-5 text-lg text-white/75 max-w-2xl mx-auto">For enquiries, quotations, designs or other information, call STI Electrical today and let's begin a fruitful business relationship.</p>
     <div class="mt-9 flex flex-wrap justify-center gap-4">
@@ -718,7 +710,6 @@ tailwind.config = {
 <section id="contact" class="relative py-24 lg:py-32 bg-white">
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="text-center max-w-2xl mx-auto reveal">
-      <div class="section-badge"><i class="fas fa-paper-plane text-xs"></i> Get in touch</div>
       <h2 class="mt-5 font-display font-semibold uppercase text-4xl sm:text-5xl leading-[1.05] text-ink">Contact Us</h2>
       <div class="accent-divider mx-auto mt-6"></div>
       <p class="mt-6 text-lg text-steel-600">Leave us a message and a consultant will get back to you.</p>
@@ -756,7 +747,7 @@ tailwind.config = {
             </select></div>
         </div>
         <div><label class="label" for="c-msg">Message *</label><textarea id="c-msg" name="Message" rows="5" class="field" required placeholder="Rating, core type, grade, dimensions or quantity."></textarea></div>
-        <div class="vpc-spam-check" style="margin-top:12px;margin-bottom:8px;"><label for="vpc-spam" class="label">Spam check: what is 2 + 5? *</label><input id="vpc-spam" type="text" inputmode="numeric" name="antispam_answer" required autocomplete="off" placeholder="Your answer" class="field"></div><button type="submit" class="btn-primary w-full sm:w-auto rounded-md px-8 py-4 font-semibold inline-flex items-center justify-center gap-2"><i class="fas fa-paper-plane"></i> Send message</button>
+        <div class="vpc-spam-check" style="margin-top:12px;margin-bottom:8px;"><label for="vpc-spam" class="label">Spam check: what is 6 + 7? *</label><input id="vpc-spam" type="text" inputmode="numeric" name="antispam_answer" required autocomplete="off" placeholder="Your answer" class="field"></div><button type="submit" class="btn-primary w-full sm:w-auto rounded-md px-8 py-4 font-semibold inline-flex items-center justify-center gap-2"><i class="fas fa-paper-plane"></i> Send message</button>
         <p class="form-status rounded-lg bg-primary-50 text-primary-800 px-4 py-3 text-sm" role="status"></p>
       </form>
     </div>
@@ -776,27 +767,27 @@ tailwind.config = {
     <div class="md:col-span-3">
       <h4 class="font-display uppercase tracking-wide text-white">Our expertise</h4>
       <ul class="mt-5 space-y-2.5 text-sm">
-        <li><a href="products.html#material" class="hover:text-primary-300 transition">Material supplies</a></li>
-        <li><a href="products.html#slit-coils" class="hover:text-primary-300 transition">Slitting of coils</a></li>
-        <li><a href="products.html#fully-mitred" class="hover:text-primary-300 transition">Core assembly</a></li>
-        <li><a href="products.html#clamps" class="hover:text-primary-300 transition">Clamp manufacture</a></li>
+        <li><a href="products.html#material" class="inline-block py-3 -my-3 hover:text-primary-300 transition">Material supplies</a></li>
+        <li><a href="products.html#slit-coils" class="inline-block py-3 -my-3 hover:text-primary-300 transition">Slitting of coils</a></li>
+        <li><a href="products.html#fully-mitred" class="inline-block py-3 -my-3 hover:text-primary-300 transition">Core assembly</a></li>
+        <li><a href="products.html#clamps" class="inline-block py-3 -my-3 hover:text-primary-300 transition">Clamp manufacture</a></li>
       </ul>
     </div>
     <div class="md:col-span-2">
       <h4 class="font-display uppercase tracking-wide text-white">Explore</h4>
       <ul class="mt-5 space-y-2.5 text-sm">
-        <li><a href="#process" class="hover:text-primary-300 transition">Coil to core</a></li>
-        <li><a href="quality.html" class="hover:text-primary-300 transition">Quality</a></li>
-        <li><a href="products.html" class="hover:text-primary-300 transition">Products</a></li>
-        <li><a href="#about" class="hover:text-primary-300 transition">About</a></li>
-        <li><a href="#faq" class="hover:text-primary-300 transition">FAQ</a></li>
+        <li><a href="#process" class="inline-block py-3 -my-3 hover:text-primary-300 transition">Coil to core</a></li>
+        <li><a href="quality.html" class="inline-block py-3 -my-3 hover:text-primary-300 transition">Quality</a></li>
+        <li><a href="products.html" class="inline-block py-3 -my-3 hover:text-primary-300 transition">Products</a></li>
+        <li><a href="#about" class="inline-block py-3 -my-3 hover:text-primary-300 transition">About</a></li>
+        <li><a href="#faq" class="inline-block py-3 -my-3 hover:text-primary-300 transition">FAQ</a></li>
       </ul>
     </div>
     <div class="md:col-span-3">
       <h4 class="font-display uppercase tracking-wide text-white">Contact info</h4>
       <ul class="mt-5 space-y-3 text-sm">
         <li class="flex gap-3"><i class="fas fa-location-dot text-primary-400 mt-1"></i><span>5455 Proton Industrial Park, Proton Street, Chloorkop, JHB 1619</span></li>
-        <li class="flex gap-3"><i class="fas fa-phone text-primary-400 mt-1"></i><a href="tel:+27118227037" class="hover:text-primary-300 transition">(+27) 11 822 7037</a></li>
+        <li class="flex gap-3"><i class="fas fa-phone text-primary-400 mt-1"></i><a href="tel:+27118227037" class="inline-block py-3 -my-3 hover:text-primary-300 transition">(+27) 11 822 7037</a></li>
         <li class="flex gap-3"><i class="fas fa-envelope text-primary-400 mt-1"></i><a href="mailto:info@stielectrical.co.za" class="hover:text-primary-300 transition break-all">info@stielectrical.co.za</a></li>
       </ul>
     </div>
@@ -889,7 +880,7 @@ tailwind.config = {
 <script>
 (function(){
   var _lt=Date.now();
-  var _ans=7;
+  var _ans=13;
   document.querySelectorAll('form').forEach(function(f){
     f.addEventListener('submit',function(e){
       var hp=f.querySelector('[name="website_url_hp"]');
@@ -941,7 +932,7 @@ tailwind.config = {
   { opacity:0 !important; visibility:hidden !important; pointer-events:none !important; }
 </style>
 
-<div id="chatbot-label" onclick="toggleChat()">Chat to us 👋</div><button id="chatbot-btn" onclick="toggleChat()" aria-label="Chat with STI Electrical (Pty) Ltd"><img id="chatbot-btn-logo" src="./assets/mark-256.png" alt="STI Electrical" style="width:100%;height:100%;object-fit:contain;border-radius:50%"><span id="chatbot-btn-close" style="display:none;font-size:24px;line-height:1;color:#39b54a;">✕</span></button>
+<div id="chatbot-label" onclick="toggleChat()">Chat to us 👋</div><script>(function(){var l=document.getElementById('chatbot-label');function f(){var b=innerHeight+scrollY>=document.documentElement.scrollHeight-140;l.style.visibility=b?'hidden':'';}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();</script><button id="chatbot-btn" onclick="toggleChat()" aria-label="Chat with STI Electrical (Pty) Ltd"><img id="chatbot-btn-logo" src="./assets/mark-256.png" alt="STI Electrical" style="width:100%;height:100%;object-fit:contain;border-radius:50%"><span id="chatbot-btn-close" style="display:none;font-size:24px;line-height:1;color:#39b54a;">✕</span></button>
 <div id="chatbot-window">
   <div id="chat-header">
     <h3><span class="status"></span>STI Electrical (Pty) Ltd</h3>
